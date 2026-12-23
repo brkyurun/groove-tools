@@ -1,0 +1,35 @@
+:root {
+  color-scheme: light dark;
+
+  --page: light-dark(#f1f0f5, #17201e);
+  --text: light-dark(#1d2a26, #e8f0ec);
+  --text-2: light-dark(#5e6664, #9dada7);
+  --hover: light-dark(#e4e3eb, #22302c);
+
+  --surface: light-dark(#ffffff, #202c29);
+  --highlight: light-dark(#ebeaf1, #33443f);
+  --lift: 0 0 0 1px light-dark(rgb(29 42 38 / 0.08), rgb(232 240 236 / 0.1)),
+    0 12px 32px light-dark(rgb(29 42 38 / 0.16), rgb(0 0 0 / 0.5));
+
+  --shape: light-dark(#c9e2d1, #24483c);
+  --neighbour: light-dark(#e3e9e8, #1c2c28);
+  --neighbour-hover: light-dark(#d8e3df, #213730);
+
+  --note: light-dark(#1e5b45, #8fd3b4);
+  --on-note: light-dark(#ffffff, #0f2a20);
+  --root: light-dark(#c22e60, #ff8fb1);
+  --on-root: light-dark(#ffffff, #3a0a1c);
+  --dot: light-dark(#848396, #6b7f78);
+
+  --wire: light-dark(#dcdbe5, #2a3835);
+  --string: light-dark(#c9c8d5, #3a4a45);
+  --nut: light-dark(#a3a2b3, #5b6d67);
+
+  --font: 'Gabarito Variable', system-ui, sans-serif;
+}
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}

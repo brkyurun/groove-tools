@@ -1,0 +1,61 @@
+/* One landscape page: title, tuning, neck, shape and notes. Always in light colours. */
+@media print {
+  @page {
+    size: landscape;
+    margin: 14mm;
+  }
+  :root,
+  :root[data-theme] {
+    color-scheme: light;
+    --page: #ffffff;
+  }
+  /* Otherwise a dark page is printed while its colours are still fading to light. */
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+  }
+  body {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  .app {
+    --gutter: 0px;
+    display: block;
+    min-height: 0;
+    max-width: none;
+    padding: 0;
+  }
+  .explorer {
+    margin: 0;
+  }
+  .bar,
+  .choices,
+  .transport,
+  .tuning-editor,
+  .picker-list,
+  .stepper button,
+  .spelling button,
+  [role='status'] {
+    display: none;
+  }
+  .title {
+    font-size: 30pt;
+  }
+  .picker-button {
+    background: none;
+  }
+  .neck-scroller {
+    overflow: visible;
+    margin: 6mm 0 2mm;
+  }
+  .neck {
+    min-width: 0;
+  }
+  .stepper {
+    margin: 0;
+  }
+  .stepper-label {
+    text-align: left;
+  }
+}

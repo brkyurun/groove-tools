@@ -1,0 +1,105 @@
+.picker {
+  position: relative;
+  display: inline-block;
+}
+
+/* Reads as plain text with a small chevron. */
+.picker-button {
+  border: 0;
+  border-radius: 8px;
+  padding: 0.05em 0.85em 0.05em 0.15em;
+  margin-left: -0.15em;
+  background: no-repeat right 0.25em center / 0.42em
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%237c8a85' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  font-weight: inherit;
+  letter-spacing: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.title .picker-button {
+  padding-right: 0.55em;
+  background-size: 0.26em;
+  background-position-x: right 0.14em;
+}
+.picker-button:hover,
+.picker-button[aria-expanded='true'] {
+  background-color: var(--hover);
+}
+
+/* Fixed text size, however large the text that opens it. */
+.picker-list {
+  position: absolute;
+  z-index: 10;
+  top: calc(100% + 6px);
+  min-width: 100%;
+  max-height: min(600px, 62dvh);
+  margin: 0;
+  padding: 6px;
+  overflow-y: auto;
+  list-style: none;
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: var(--lift);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: 0;
+}
+/* The outlined option below shows where the keyboard is. */
+.picker-list:focus-visible {
+  outline: none;
+}
+.picker-list-start {
+  left: -0.5em;
+}
+.picker-list-end {
+  right: 0;
+}
+.picker-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  min-height: 37px;
+  padding: 0 12px;
+  border-radius: 8px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.picker-list .active {
+  background: var(--highlight);
+}
+.picker-list:focus-visible .active {
+  box-shadow: inset 0 0 0 1.5px var(--text-2);
+}
+.picker-list [aria-selected='true'] {
+  background: var(--shape);
+  font-weight: 600;
+}
+.picker-list .separated {
+  margin-top: 13px;
+  position: relative;
+}
+.picker-list .separated::before {
+  content: '';
+  position: absolute;
+  inset: -7px 6px auto;
+  border-top: 1px solid var(--wire);
+}
+.picker-detail {
+  color: var(--text-2);
+  font-size: 14px;
+  font-weight: 400;
+}
+
+@media (pointer: coarse) {
+  .picker-list li {
+    min-height: 44px;
+  }
+}
+@media (max-width: 720px) {
+  .row .picker-list-end {
+    right: auto;
+    left: -0.5em;
+  }
+}

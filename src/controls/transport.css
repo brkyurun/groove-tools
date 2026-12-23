@@ -1,0 +1,103 @@
+.transport {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 4px;
+}
+.play {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 92px;
+  min-height: 40px;
+  margin-right: 8px;
+  padding: 0 18px 0 16px;
+  border: 0;
+  border-radius: 20px;
+  background: var(--note);
+  color: var(--on-note);
+  font-weight: 600;
+  cursor: pointer;
+}
+.play:hover {
+  background: color-mix(in oklab, var(--note) 88%, var(--text));
+}
+.play svg {
+  width: 12px;
+  height: 12px;
+  fill: currentColor;
+}
+.tempo {
+  display: flex;
+  align-items: center;
+  margin: 0 12px 0 8px;
+}
+.tempo .round {
+  background: none;
+  color: var(--text-2);
+}
+.tempo .round:hover {
+  background: var(--hover);
+  color: var(--text);
+}
+.tempo label {
+  color: var(--text-2);
+}
+.tempo input {
+  width: 2.3em;
+  height: 36px;
+  margin-right: 4px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  font-weight: 600;
+  text-align: center;
+}
+.tempo input:hover {
+  background: var(--hover);
+}
+
+.transport .popover {
+  margin: 0 -12px 0 4px;
+}
+.volume {
+  display: grid;
+  grid-template-columns: 3.2em 1fr 2em;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+}
+.volume input {
+  width: 100%;
+  margin: 0;
+  accent-color: var(--note);
+}
+.volume output {
+  color: var(--text-2);
+  text-align: right;
+}
+
+/* These are switches, so "on" has to be clear without the other one to compare with. */
+.transport .quiet[aria-pressed='true'] {
+  background: var(--shape);
+}
+
+@media (max-width: 720px) {
+  /* The panel lines up with the whole row of controls, so it can't run off the side. */
+  .transport {
+    position: relative;
+  }
+  .transport .popover {
+    position: static;
+  }
+  .transport .popover-panel {
+    right: auto;
+    left: 0;
+  }
+  .tempo {
+    margin-left: -8px;
+  }
+}
