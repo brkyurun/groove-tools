@@ -57,6 +57,19 @@ describe('tunings', () => {
     expect(text(shape(tuning('drop-d'), 'minor-pentatonic', A, 'box', 1))).toBe('7 10 | 5 7 | 5 7 | 5 7 | 5 8 | 5 8')
   })
 
+  it('extends box 1 across a seventh string, with its root on the lowest one', () => {
+    const shapes = shapesOnNeck(tuning('7-standard'), findScale('minor-pentatonic')!, 11, 'box').filter((s) => s.number === 1)
+    expect(shapes.map(text)).toEqual([
+      '0 3 | 0 2 | 0 2 | 0 2 4 | 2 | 0 3 | 0 2',
+      '12 15 | 12 14 | 12 14 | 12 14 | 11 14 | 12 15 | 12 14',
+    ])
+    expect(shapes.every((s) => s.letter === null)).toBe(true)
+  })
+
+  it('gives shapes that just miss the nut an open position', () => {
+    expect(text(shape(STANDARD, 'major', A, 'position', 4))).toBe('0 2 4 | 0 2 4 | 0 2 4 | 1 2 | 0 2 3 | 0 2')
+  })
+
   it('uses CAGED names only where they are accurate', () => {
     expect(systemLabel('position', tuning('d-standard'))).toBe('CAGED')
     expect(systemLabel('position', tuning('dadgad'))).toBe('Positions')
@@ -118,9 +131,10 @@ it('stays sound on arbitrary custom tunings', () => {
   let seed = 7
   const random = (below: number) => (seed = (seed * 48271) % 2147483647) % below
   let checked = 0
-  for (let i = 0; i < 1500; i++) {
-    const tuning = [30 + random(14)]
-    while (tuning.length < 6) tuning.push(tuning.at(-1)! + 1 + random(9))
+  for (let i = 0; i < 2400; i++) {
+    const strings = 6 + (i % 2)
+    const tuning = [28 + random(14)]
+    while (tuning.length < strings) tuning.push(tuning.at(-1)! + 1 + random(9))
     const scale = SCALES[random(SCALES.length)]!
     for (const system of systemsFor(scale, tuning)) {
       if (system === 'full') continue

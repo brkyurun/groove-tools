@@ -2,6 +2,15 @@ import react from '@vitejs/plugin-react'
 import { VitePWA } from 'vite-plugin-pwa'
 import { defineConfig } from 'vitest/config'
 
+/** Pure rules and arithmetic. Everything else needs a page to run in, which is slow to set up. */
+const LOGIC = [
+  'src/{theory,audio}/**/*.test.ts',
+  'src/state/{explorer,route,url}.test.ts',
+  'src/neck/geometry.test.ts',
+  'src/learn/course.test.ts',
+  'src/practice/practice.test.ts',
+]
+
 export default defineConfig({
   plugins: [
     react(),
@@ -25,8 +34,11 @@ export default defineConfig({
     }),
   ],
   test: {
-    environment: 'jsdom',
     // Image export reads stylesheets as text, which are otherwise blank in tests.
     css: { include: [/\.css\?raw/] },
+    projects: [
+      { extends: true, test: { name: 'logic', environment: 'node', include: LOGIC } },
+      { extends: true, test: { name: 'screens', environment: 'jsdom', include: ['src/**/*.test.{ts,tsx}'], exclude: LOGIC } },
+    ],
   },
 })

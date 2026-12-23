@@ -9,6 +9,8 @@ export const placeOf = (note: Pick<NeckNote, 'string' | 'fret'>): string => `${n
 
 interface Props {
   note: NeckNote
+  /** As players count them, from the thinnest. */
+  stringNumber: number
   x: number
   y: number
   inShape: boolean
@@ -20,7 +22,7 @@ interface Props {
   onKeyDown: (e: KeyboardEvent) => void
 }
 
-export function NoteMarker({ note, x, y, inShape, labels, sounding, tabStop, onPlay, onFocus, onKeyDown }: Props) {
+export function NoteMarker({ note, stringNumber, x, y, inShape, labels, sounding, tabStop, onPlay, onFocus, onKeyDown }: Props) {
   const label = labels === 'degrees' ? note.degree : labels === 'names' || note.isRoot ? note.name : null
   const kind = inShape ? (note.isRoot ? 'note note-root' : 'note') : 'note-outside'
   const where = note.fret === 0 ? 'open' : `fret ${note.fret}`
@@ -31,7 +33,7 @@ export function NoteMarker({ note, x, y, inShape, labels, sounding, tabStop, onP
       className={sounding ? `${kind} sounding` : kind}
       role="button"
       tabIndex={tabStop ? 0 : -1}
-      aria-label={`${note.name}, ${note.isRoot ? 'root' : `degree ${note.degree}`}, string ${6 - note.string}, ${where}`}
+      aria-label={`${note.name}, ${note.isRoot ? 'root' : `degree ${note.degree}`}, string ${stringNumber}, ${where}`}
       onClick={onPlay}
       onFocus={onFocus}
       onKeyDown={onKeyDown}

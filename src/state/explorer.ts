@@ -122,7 +122,7 @@ export function describeShape({ current, notes }: Explorer): string {
         const note = notes.find((n) => n.string === string && n.fret === fret)!
         return `${note.name} ${fret === 0 ? 'open' : `fret ${fret}`}`
       })
-      return `String ${6 - string}: ${names.join(', ')}.`
+      return `String ${current.strings.length - string}: ${names.join(', ')}.`
     })
     .join(' ')
 }

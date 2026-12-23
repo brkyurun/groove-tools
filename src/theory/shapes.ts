@@ -1,6 +1,6 @@
 import { mod, type PitchClass } from './notes'
 import type { Scale } from './scales'
-import { hasStandardGaps, isAscending, type Tuning } from './tunings'
+import { fitsCaged, isAscending, type Tuning } from './tunings'
 
 export const FRET_COUNT = 24
 /** Beyond this many frets from lowest to highest, a shape is flagged as a wide stretch. */
@@ -17,7 +17,7 @@ export type System = 'box' | 'position' | 'three' | 'full'
 export interface Shape {
   /** 1-based. Shape 1 has the root on the lowest string. */
   number: number
-  /** How many times the shape is repeated 12 frets up from its lowest place on the neck. */
+  /** Which copy this is, counting up from the nut. */
   octave: number
   /** Frets on each string, lowest string first, ascending. */
   strings: readonly (readonly number[])[]
@@ -108,6 +108,18 @@ const span = (frets: Frets): number => Math.max(...frets.flat()) - Math.min(...f
  * 'full' always works. The key makes no difference: it only slides shapes along.
  */
 export function systemsFor(scale: Scale, tuning: Tuning): System[] {
+  // Asked for on every redraw, and it takes building every shape to answer.
+  const key = `${scale.id} ${tuning.join()}`
+  const known = systemsKnown.get(key)
+  if (known) return known
+  const systems = findSystems(scale, tuning)
+  systemsKnown.set(key, systems)
+  return systems
+}
+
+const systemsKnown = new Map<string, System[]>()
+
+function findSystems(scale: Scale, tuning: Tuning): System[] {
   if (!isAscending(tuning)) return ['full']
   const candidates = scale.tones.length >= 7 ? (['position', 'three'] as const) : (['box'] as const)
   const playable = candidates.filter((system) =>
@@ -128,7 +140,7 @@ export function systemLabel(system: System, tuning: Tuning): string {
     case 'box':
       return 'Boxes'
     case 'position':
-      return hasStandardGaps(tuning) ? 'CAGED' : 'Positions'
+      return fitsCaged(tuning) ? 'CAGED' : 'Positions'
     case 'three':
       return '3 per string'
     case 'full':
@@ -137,32 +149,44 @@ export function systemLabel(system: System, tuning: Tuning): string {
 }
 
 /**
+ * The open-position version of a shape that misses the nut by one fret. Notes
+ * that would fall behind the nut move to the next string down, as players do.
+ * Null when that isn't enough, or isn't needed.
+ */
+function atNut(tuning: Tuning, frets: Frets): Frets | null {
+  if (Math.min(...frets.flat()) !== -1 || frets[0]!.includes(-1)) return null
+  return frets.map((string, i) => {
+    const above = frets[i + 1]
+    const moved = above?.includes(-1) ? [tuning[i + 1]! - tuning[i]! - 1] : []
+    return [...string.filter((f) => f >= 0), ...moved].sort((a, b) => a - b)
+  })
+}
+
+/**
  * Every whole copy of every shape on the neck, ordered from the nut up.
- * Shapes that would run past the nut are moved up an octave.
+ * Shapes that would run past the nut get an open-position version where possible,
+ * and otherwise start an octave higher.
  */
 export function shapesOnNeck(tuning: Tuning, scale: Scale, root: PitchClass, system: System): Shape[] {
   if (system === 'full' || !systemsFor(scale, tuning).includes(system)) return []
 
   const firstIndex = system === 'three' ? 0 : scale.frame.semitones.indexOf(scale.frame.first)
-  const lettered = system === 'position' && hasStandardGaps(tuning)
+  const lettered = system === 'position' && fitsCaged(tuning)
 
   const shapes = buildShapes(tuning, scale, root, system).flatMap((frets, i, all) => {
-    const lift = Math.ceil(Math.max(0, -Math.min(...frets.flat())) / 12) * 12
-    const copies: Shape[] = []
-    for (let octave = 0; ; octave++) {
-      const strings = frets.map((string) => string.map((f) => f + lift + octave * 12))
-      const low = Math.min(...strings.flat())
-      const high = Math.max(...strings.flat())
-      if (high > FRET_COUNT) break
-      copies.push({
+    const lift = Math.min(...frets.flat()) < 0 ? 12 : 0
+    const places = [lift, lift + 12].map((by) => frets.map((string) => string.map((f) => f + by)))
+    const open = system === 'three' ? null : atNut(tuning, frets)
+    const copies = (open ? [open, ...places] : places)
+      .filter((strings) => Math.max(...strings.flat()) <= FRET_COUNT)
+      .map((strings, octave): Shape => ({
         number: mod(i - firstIndex, all.length) + 1,
         octave,
         strings,
-        low,
-        high,
+        low: Math.min(...strings.flat()),
+        high: Math.max(...strings.flat()),
         letter: lettered ? scale.frame.letters[i]! : null,
-      })
-    }
+      }))
     return copies
   })
 

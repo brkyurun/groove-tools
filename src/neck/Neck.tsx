@@ -1,19 +1,11 @@
-import { type KeyboardEvent, useEffect, useMemo, useRef, useState } from 'react'
-import type { Sounding } from '../audio/usePlayer'
+import { type KeyboardEvent, useMemo, useState } from 'react'
+import type { Heard } from '../audio/player'
 import { describeShape, type Explorer, isInShape, type NeckNote } from '../state/explorer'
-import { FRET_COUNT, type Shape } from '../theory/shapes'
+import type { Shape } from '../theory/shapes'
 import { Contour } from './Contour'
-import {
-  MARKER_FRETS,
-  NECK_BOTTOM,
-  NECK_HEIGHT,
-  NECK_TOP,
-  NECK_WIDTH,
-  neckGeometry,
-  NUMBER_Y,
-} from './geometry'
+import { neckGeometry } from './geometry'
+import { NeckFrame } from './NeckFrame'
 import { type LabelMode, NoteMarker, placeOf } from './NoteMarker'
-import './neck.css'
 
 interface Props {
   view: Explorer
@@ -21,8 +13,13 @@ interface Props {
   stringNames: string[]
   labels: LabelMode
   leftHanded: boolean
-  sounding: Sounding | null
-  onSelectShape: (shape: Shape) => void
+  sounding: Heard | null
+  /** Which notes are drawn in full. Left out, it's the notes of the shape. */
+  isMarked?: (note: NeckNote) => boolean
+  /** Another shape to draw faintly beside the current one. */
+  alongside?: Shape
+  /** Lets faint shapes be clicked. Left out, only the current shape is drawn. */
+  onSelectShape?: (shape: Shape) => void
   onPlayNote: (midi: number, place: string) => void
 }
 
@@ -39,25 +36,27 @@ export function noteTowards(from: NeckNote, key: string, notes: NeckNote[], left
   return onString[onString.indexOf(from) + (upTheNeck ? 1 : -1)]
 }
 
-const FRETS = Array.from({ length: FRET_COUNT + 1 }, (_, fret) => fret)
-
-export function Neck({ view, title, stringNames, labels, leftHanded, sounding, onSelectShape, onPlayNote }: Props) {
+export function Neck({ view, title, stringNames, labels, leftHanded, sounding, isMarked, alongside, onSelectShape, onPlayNote }: Props) {
   const { current, previous, next, shapes, notes } = view
-  const geometry = useMemo(() => neckGeometry(leftHanded), [leftHanded])
-  const { fretX, wireX, stringY, nameX } = geometry
-  const scroller = useRef<HTMLDivElement>(null)
-  const hasScrolled = useRef(false)
+  const geometry = useMemo(() => neckGeometry(leftHanded, stringNames.length), [leftHanded, stringNames.length])
+  const { fretX, stringY } = geometry
+  const marked = isMarked ?? ((note: NeckNote) => isInShape(current, note))
 
   const repeats = shapes.filter(
     (s) => current && s.number === current.number && s !== current && s !== previous && s !== next,
   )
+  // A single string runs further than a phone can show, so it follows the half being played.
+  const isOneString = !current && notes.every((n) => n.string === 0)
+  const isHigh = isOneString && notes.some((n) => n.fret > 6 && sounding?.pitches.includes(n.midi))
+  const centre = current ? (fretX(current.low) + fretX(current.high)) / 2 : fretX(isHigh ? 9 : 0)
 
   // The whole neck is one tab stop. Arrow keys move between notes from there.
   const [focused, setFocused] = useState<string | null>(null)
   const tabStop =
     notes.find((n) => placeOf(n) === focused) ??
-    notes.find((n) => n.isRoot && isInShape(current, n)) ??
-    notes.find((n) => isInShape(current, n))
+    notes.find((n) => n.isRoot && marked(n)) ??
+    notes.find(marked) ??
+    notes[0]
 
   const onNoteKey = (note: NeckNote) => (e: KeyboardEvent) => {
     if (e.metaKey || e.ctrlKey || e.altKey) return
@@ -70,88 +69,46 @@ export function Neck({ view, title, stringNames, labels, leftHanded, sounding, o
     e.stopPropagation()
   }
 
-  // On narrow screens the neck scrolls sideways, so keep the shape in view.
-  const centre = current ? (fretX(current.low) + fretX(current.high)) / 2 : fretX(0)
-  useEffect(() => {
-    const el = scroller.current
-    if (!el || el.scrollWidth <= el.clientWidth) return
-    const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    el.scrollTo({
-      left: (centre / NECK_WIDTH) * el.scrollWidth - el.clientWidth / 2,
-      behavior: calm || !hasScrolled.current ? 'auto' : 'smooth',
-    })
-    hasScrolled.current = true
-  }, [centre])
-
   const place = current
     ? `shape ${current.number}, frets ${current.low} to ${current.high}`
-    : 'every note on the neck'
+    : isOneString
+      ? 'the lowest string'
+      : 'every note on the neck'
+
+  const faint = (key: string, shape: Shape) => (
+    <Contour key={key} shape={shape} geometry={geometry} kind="neighbour" onSelect={onSelectShape && (() => onSelectShape(shape))} />
+  )
 
   return (
-    <div className="neck-scroller" ref={scroller}>
-      <svg
-        className="neck"
-        viewBox={`0 0 ${NECK_WIDTH} ${NECK_HEIGHT}`}
-        role="group"
-        aria-label={`${title}, ${place}`}
-        aria-describedby="neck-description"
-      >
-        {previous && (
-          <Contour key="previous" shape={previous} geometry={geometry} kind="neighbour" onSelect={() => onSelectShape(previous)} />
-        )}
-        {next && (
-          <Contour key="next" shape={next} geometry={geometry} kind="neighbour" onSelect={() => onSelectShape(next)} />
-        )}
-        {repeats.map((s) => (
-          <Contour key={`repeat-${s.octave}`} shape={s} geometry={geometry} kind="neighbour" onSelect={() => onSelectShape(s)} />
-        ))}
-        {current && <Contour key="current" shape={current} geometry={geometry} kind="current" />}
-
-        <g className="wires">
-          {FRETS.map((fret) => (
-            <line
-              key={fret}
-              className={fret === 0 ? 'nut' : undefined}
-              x1={wireX(fret)}
-              x2={wireX(fret)}
-              y1={NECK_TOP}
-              y2={NECK_BOTTOM}
-            />
-          ))}
-        </g>
-        <g className="strings">
-          {stringNames.map((_, s) => (
-            <line key={s} x1={fretX(0)} x2={wireX(FRET_COUNT)} y1={stringY(s)} y2={stringY(s)} />
-          ))}
-        </g>
-
-        <g className="string-names">
-          {stringNames.map((name, s) => (
-            <text key={s} x={nameX} y={stringY(s)} textAnchor="middle" dominantBaseline="central">
-              {name}
-            </text>
-          ))}
-        </g>
-        <g className="fret-numbers">
-          {FRETS.slice(1).map((fret) => (
-            <text key={fret} className={MARKER_FRETS.has(fret) ? 'marker' : undefined} x={fretX(fret)} y={NUMBER_Y} textAnchor="middle">
-              {fret}
-            </text>
-          ))}
-        </g>
-
+    <NeckFrame
+      geometry={geometry}
+      stringNames={stringNames}
+      label={`${title}, ${place}`}
+      description={describeShape(view)}
+      centre={centre}
+      behind={
+        <>
+          {alongside && faint('next', alongside)}
+          {onSelectShape && previous && faint('previous', previous)}
+          {onSelectShape && next && faint('next', next)}
+          {onSelectShape && repeats.map((s) => faint(`repeat-${s.octave}`, s))}
+          {current && <Contour key="current" shape={current} geometry={geometry} kind="current" />}
+        </>
+      }
+    >
         <g className="notes">
           {notes.map((note) => (
             <NoteMarker
               key={placeOf(note)}
               note={note}
+              stringNumber={stringNames.length - note.string}
               x={fretX(note.fret)}
               y={stringY(note.string)}
-              inShape={isInShape(current, note)}
+              inShape={marked(note)}
               labels={labels}
               sounding={
                 sounding !== null &&
-                (sounding.place ? sounding.place === placeOf(note) : sounding.midi === note.midi && isInShape(current, note))
+                (sounding.place ? sounding.place === placeOf(note) : sounding.pitches.includes(note.midi) && marked(note))
               }
               tabStop={note === tabStop}
               onPlay={() => onPlayNote(note.midi, placeOf(note))}
@@ -160,10 +117,6 @@ export function Neck({ view, title, stringNames, labels, leftHanded, sounding, o
             />
           ))}
         </g>
-      </svg>
-      <p id="neck-description" className="visually-hidden">
-        {describeShape(view)}
-      </p>
-    </div>
+    </NeckFrame>
   )
 }

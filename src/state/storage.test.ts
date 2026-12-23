@@ -15,6 +15,8 @@ describe('storage', () => {
         timing: { bpm: 132, notesPerBeat: 3, loop: true, click: true },
         volume: { notes: 40, click: 0 },
         shortcuts: false,
+        lessonTuning: [35, 40, 45, 50, 55, 59, 64],
+        weeklyGoal: 5,
       },
     }
     save(saved)
@@ -28,6 +30,12 @@ describe('storage', () => {
       expect(load().preferences).toEqual(DEFAULT_PREFERENCES)
     },
   )
+
+  it('saves one part without losing the other', () => {
+    save({ link: '?key=C' })
+    save({ preferences: { ...DEFAULT_PREFERENCES, leftHanded: true } })
+    expect(load()).toMatchObject({ link: '?key=C', preferences: { leftHanded: true } })
+  })
 
   it('drops saved tunings that are impossible, repeated or already presets', () => {
     const good = { name: 'Low C', strings: [36, 45, 50, 55, 59, 64] }

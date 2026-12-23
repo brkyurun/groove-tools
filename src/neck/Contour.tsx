@@ -12,7 +12,7 @@ interface Props {
 export function Contour({ shape, geometry, kind, onSelect }: Props) {
   return (
     <path
-      className={`contour contour-${kind}`}
+      className={`contour contour-${kind}${onSelect ? ' contour-link' : ''}`}
       d={contourPath(shape, geometry)}
       strokeWidth={CONTOUR_WIDTH}
       strokeLinejoin="round"

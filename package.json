@@ -10,6 +10,8 @@
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
+    "test:logic": "vitest run --project logic",
+    "test:screens": "vitest run --project screens",
     "test:watch": "vitest"
   },
   "dependencies": {

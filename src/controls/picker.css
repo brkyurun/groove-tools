@@ -21,9 +21,13 @@
   background-size: 0.26em;
   background-position-x: right 0.14em;
 }
-.picker-button:hover,
 .picker-button[aria-expanded='true'] {
   background-color: var(--hover);
+}
+@media (hover: hover) {
+  .picker-button:hover {
+    background-color: var(--hover);
+  }
 }
 
 /* Fixed text size, however large the text that opens it. */
@@ -87,9 +91,17 @@
   border-top: 1px solid var(--wire);
 }
 .picker-detail {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
   color: var(--text-2);
   font-size: 14px;
   font-weight: 400;
+}
+
+/* The quieter colour is too faint on the selected row. */
+:is([aria-selected='true'], [aria-pressed='true']) > .picker-detail {
+  color: inherit;
 }
 
 @media (pointer: coarse) {

@@ -2,7 +2,7 @@ import { useState } from 'react'
 import type { Volume } from '../audio/player'
 import { BPM_RANGE, type Timing } from '../audio/scheduler'
 import { Picker } from './Picker'
-import { Popover } from './Popover'
+import { VolumePanel } from './VolumePanel'
 import './transport.css'
 
 const NOTE_VALUES = [1, 2, 3, 4].map((value) => ({ value, name: `${value} per beat` }))
@@ -19,18 +19,11 @@ interface Props {
   onVolumeChange: (part: Partial<Volume>) => void
 }
 
-const VOLUMES: { id: keyof Volume; name: string }[] = [
-  { id: 'notes', name: 'Notes' },
-  { id: 'click', name: 'Click' },
-]
-
 export function Transport({ timing, isPlaying, onToggle, onChange, volume, onVolumeChange }: Props) {
   return (
     <div className="transport" role="group" aria-label="Playback">
       <button type="button" className="play" onClick={onToggle}>
-        <svg viewBox="0 0 12 12" aria-hidden="true">
-          {isPlaying ? <rect x="2" y="2" width="8" height="8" rx="1.5" /> : <path d="M3 1.6v8.8L10.4 6z" />}
-        </svg>
+        <PlayIcon isPlaying={isPlaying} />
         {isPlaying ? 'Stop' : 'Play'}
       </button>
       <button type="button" className="quiet" aria-pressed={timing.loop} onClick={() => onChange({ loop: !timing.loop })}>
@@ -47,27 +40,28 @@ export function Transport({ timing, isPlaying, onToggle, onChange, volume, onVol
         onChange={(notesPerBeat) => onChange({ notesPerBeat })}
         align="end"
       />
-      <Popover label="Volume">
-        {VOLUMES.map(({ id, name }) => (
-          <label key={id} className="volume">
-            <span>{name}</span>
-            <input
-              type="range"
-              min={0}
-              max={100}
-              step={5}
-              value={volume[id]}
-              onChange={(e) => onVolumeChange({ [id]: Number(e.target.value) })}
-            />
-            <output>{volume[id]}</output>
-          </label>
-        ))}
-      </Popover>
+      <VolumePanel volume={volume} channels={['notes', 'click']} onChange={onVolumeChange} />
     </div>
   )
 }
 
-function Tempo({ bpm, onChange }: { bpm: number; onChange: (bpm: number) => void }) {
+export const PlayIcon = ({ isPlaying }: { isPlaying: boolean }) => (
+  <svg viewBox="0 0 12 12" aria-hidden="true">
+    {isPlaying ? <rect x="2" y="2" width="8" height="8" rx="1.5" /> : <path d="M3 1.6v8.8L10.4 6z" />}
+  </svg>
+)
+
+/** Keeps the button as wide as `action` while it says Stop, so nothing around it moves when it's pressed. */
+export const PlayLabel = ({ isPlaying, action, idle = action }: { isPlaying: boolean; action: string; idle?: string }) => (
+  <>
+    <PlayIcon isPlaying={isPlaying} />
+    <span className="play-label" data-widest={action}>
+      {isPlaying ? 'Stop' : idle}
+    </span>
+  </>
+)
+
+export function Tempo({ bpm, onChange }: { bpm: number; onChange: (bpm: number) => void }) {
   /** What is being typed, which may not be a usable tempo yet. */
   const [draft, setDraft] = useState<string | null>(null)
 
@@ -92,7 +86,8 @@ function Tempo({ bpm, onChange }: { bpm: number; onChange: (bpm: number) => void
           inputMode="numeric"
           aria-label="Tempo in beats per minute"
           value={draft ?? bpm}
-          onFocus={(e) => e.target.select()}
+          // On click, not focus: letting go of the mouse would undo the selection.
+          onClick={(e) => e.currentTarget.select()}
           onChange={(e) => setDraft(e.target.value.replace(/\D/g, '').slice(0, 3))}
           onBlur={commit}
           onKeyDown={(e) => {

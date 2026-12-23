@@ -1,4 +1,4 @@
-import { type KeyboardEvent, useEffect, useId, useRef, useState } from 'react'
+import { type KeyboardEvent, useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
 import './picker.css'
 
 export interface PickerOption<T> {
@@ -20,6 +20,8 @@ interface Props<T> {
 }
 
 const TYPING_PAUSE_MS = 600
+/** Space kept between the list and the sides of the screen. */
+const SCREEN_EDGE = 8
 
 /**
  * A list that opens from a piece of text. Used instead of a native select
@@ -48,6 +50,27 @@ export function Picker<T extends string | number>({ label, options, value, onCha
     onChange(options[index]!.value)
     close()
   }
+
+  // Lists hang from their button, which on a narrow phone can push them off the side.
+  useLayoutEffect(() => {
+    const el = list.current
+    if (!open || !el) return
+    // Leaves out the scrollbar, which `100vw` would count as usable space.
+    const width = document.documentElement.clientWidth
+    const farEdge = width - SCREEN_EDGE
+    if (width > 0) el.style.maxWidth = `${width - SCREEN_EDGE * 2}px`
+    const { left, right } = el.getBoundingClientRect()
+    if (left < SCREEN_EDGE) el.style.translate = `${SCREEN_EDGE - left}px`
+    else if (right > farEdge) el.style.translate = `${farEdge - right}px`
+
+    // Phones hide scrollbars, so a list cut off exactly between two rows looks complete. End on half a row.
+    const row = el.firstElementChild?.clientHeight ?? 0
+    if (row > 0 && el.scrollHeight > el.clientHeight) {
+      const padding = parseFloat(getComputedStyle(el).paddingTop)
+      const rows = Math.floor((el.clientHeight - padding) / row - 0.5) + 0.5
+      el.style.maxHeight = `${padding + rows * row}px`
+    }
+  }, [open])
 
   useEffect(() => {
     if (open) list.current?.focus()

@@ -18,7 +18,8 @@ interface ActionProps {
   name: string
   done: string
   failed: string
-  run: () => Promise<void>
+  /** Resolves to false when there is nothing to report, such as when it was cancelled. */
+  run: () => Promise<boolean | void>
 }
 
 /** A button that says for a moment how it went. */
@@ -33,8 +34,7 @@ function Action({ name, done, failed, run }: ActionProps) {
 
   const start = async () => {
     try {
-      await run()
-      setMessage(done)
+      if ((await run()) !== false) setMessage(done)
     } catch {
       setMessage(failed)
     }

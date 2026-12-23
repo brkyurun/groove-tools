@@ -26,11 +26,15 @@
 .contour-neighbour {
   fill: var(--neighbour);
   stroke: var(--neighbour);
+}
+.contour-link {
   cursor: pointer;
 }
-.contour-neighbour:hover {
-  fill: var(--neighbour-hover);
-  stroke: var(--neighbour-hover);
+@media (hover: hover) {
+  .contour-link:hover {
+    fill: var(--neighbour-hover);
+    stroke: var(--neighbour-hover);
+  }
 }
 
 /* Lines sit above the neighbours but must not block clicks on them. */
@@ -145,4 +149,32 @@
   .dot {
     transition: none;
   }
+}
+
+/* Finding notes on a blank neck. */
+.spot {
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.spot-ghost {
+  fill: transparent;
+}
+@media (hover: hover) {
+  .spot:hover .spot-ghost {
+    fill: var(--shape);
+  }
+}
+.miss {
+  fill: none;
+  stroke: var(--root);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.in-play {
+  fill: var(--shape);
+}
+.out-of-play {
+  fill: var(--page);
+  opacity: 0.72;
 }

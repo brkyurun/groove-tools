@@ -22,6 +22,13 @@ it('composes a valid image that carries its own styles, font and caption', () =>
   expect(css).toContain('.contour-current')
 })
 
+it('can do without the font, for browsers that fail to load it', () => {
+  render(<App />)
+  const text = composeImage(document.querySelector('svg.neck')!, caption, 'light', null)
+  expect(text).not.toContain('@font-face')
+  expect(text).toContain('F♯ major')
+})
+
 it('names files so they work on any system', () => {
   expect(fileName(caption)).toBe('f-sharp-major-e-shape.png')
   expect(fileName({ ...caption, title: 'B♭ blues', detail: 'Shape 1 of 5, Drop D tuning' })).toBe('b-flat-blues-shape-1-of-5.png')

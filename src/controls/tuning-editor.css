@@ -10,8 +10,8 @@
   background: var(--surface);
 }
 .tuning-strings {
-  display: grid;
-  grid-template-columns: repeat(6, auto);
+  display: flex;
+  flex-wrap: wrap;
   gap: 4px 16px;
 }
 .tuning-string {
@@ -56,6 +56,7 @@
   }
   .tuning-strings {
     width: 100%;
+    display: grid;
     grid-template-columns: repeat(2, auto);
     justify-content: space-around;
   }

@@ -1,7 +1,7 @@
 import type { Volume } from '../audio/player'
 import { BPM_RANGE, type Timing } from '../audio/scheduler'
 import type { LabelMode } from '../neck/NoteMarker'
-import { findPreset, isValidTuning, type Tuning, tuningKey } from '../theory/tunings'
+import { findPreset, isEvenlyTuned, isValidTuning, type Tuning, tuningKey } from '../theory/tunings'
 
 export type Theme = 'system' | 'light' | 'dark'
 
@@ -19,6 +19,10 @@ export interface Preferences {
   timing: Timing
   volume: Volume
   shortcuts: boolean
+  /** The guitar used for lessons, or null until the player has said. */
+  lessonTuning: Tuning | null
+  /** Days a week the player wants to practise. */
+  weeklyGoal: number
 }
 
 export const DEFAULT_PREFERENCES: Preferences = {
@@ -29,6 +33,8 @@ export const DEFAULT_PREFERENCES: Preferences = {
   timing: { bpm: 90, notesPerBeat: 2, loop: false, click: false },
   volume: { notes: 70, click: 70 },
   shortcuts: true,
+  lessonTuning: null,
+  weeklyGoal: 3,
 }
 
 export const TUNING_NAME_LENGTH = 30
@@ -73,6 +79,10 @@ function readTiming(value: unknown): Timing {
   }
 }
 
+function readLessonTuning(value: unknown): Tuning | null {
+  return Array.isArray(value) && isValidTuning(value) && isEvenlyTuned(value) ? value : null
+}
+
 function readVolume(value: unknown): Volume {
   const volume = isRecord(value) ? value : {}
   const fallback = DEFAULT_PREFERENCES.volume
@@ -102,13 +112,16 @@ export function load(): Saved {
       timing: readTiming(preferences.timing),
       volume: readVolume(preferences.volume),
       shortcuts: preferences.shortcuts !== false,
+      lessonTuning: readLessonTuning(preferences.lessonTuning),
+      weeklyGoal: wholeBetween(preferences.weeklyGoal, 1, 7, DEFAULT_PREFERENCES.weeklyGoal),
     },
   }
 }
 
-export function save(saved: Saved): void {
+/** Saves one part and leaves the other as it was. */
+export function save(part: Partial<Saved>): void {
   try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(saved))
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...load(), ...part }))
   } catch {
     // Storage can be blocked or full. The app still works, it just won't remember.
   }

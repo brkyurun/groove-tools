@@ -1,3 +1,5 @@
+import type { Output, Source } from './player'
+
 export interface Timing {
   bpm: number
   notesPerBeat: number
@@ -8,20 +10,15 @@ export interface Timing {
 export const BPM_RANGE = { low: 40, high: 240 }
 export const BEATS_PER_BAR = 4
 
-export interface Output {
-  note: (midi: number, time: number, length: number) => void
-  click: (time: number, accent: boolean) => void
-}
-
 /**
  * Works out when each note and click falls, up the pitches and back down. It
  * only does arithmetic on times, so sound can be queued ahead of when it's
  * heard and stay steady while the page is busy.
  */
-export class Scheduler {
+export class Scheduler implements Source {
   private readonly path: number[]
   private readonly timing: () => Timing
-  private readonly output: Output
+  private readonly output: Pick<Output, 'note' | 'click'>
   private step = 0
   private beat = 0
   private countIn: number
@@ -32,7 +29,7 @@ export class Scheduler {
   private end: number | null = null
 
   /** `timing` is read again on every beat, so changes land musically instead of mid-beat. */
-  constructor(pitches: readonly number[], timing: () => Timing, output: Output, startTime: number) {
+  constructor(pitches: readonly number[], timing: () => Timing, output: Pick<Output, 'note' | 'click'>, startTime: number) {
     this.path = [...pitches, ...pitches.slice(0, -1).reverse()]
     this.timing = timing
     this.output = output
@@ -70,7 +67,7 @@ export class Scheduler {
     const last = this.path.length - 1
     // The lowest note ends one trip and starts the next, so a loop plays it once.
     if (this.step === last && this.timing().loop) this.step = 0
-    this.output.note(this.path[this.step]!, this.next, length)
+    this.output.note([this.path[this.step]!], this.next, length)
     this.next += length
     this.part = (this.part + 1) % this.current.notesPerBeat
     if (this.step === last) this.end = this.next

@@ -11,15 +11,17 @@ const NAME_COLUMN = 30
 const TOP = 24
 
 export const NECK_WIDTH = NAME_COLUMN + CELL * (FRET_COUNT + 1) + 6
-export const NECK_BOTTOM = TOP + ROW * 5
-export const NECK_HEIGHT = NECK_BOTTOM + 52
-export const NECK_TOP = TOP
-export const NUMBER_Y = NECK_BOTTOM + 38
 
 /** Frets with inlays on a real neck. These numbers are emphasised. */
 export const MARKER_FRETS: ReadonlySet<number> = new Set([3, 5, 7, 9, 12, 15, 17, 19, 21, 24])
 
 export interface NeckGeometry {
+  /** Where the outermost strings lie, and the whole drawing's height. */
+  top: number
+  bottom: number
+  height: number
+  /** Baseline of the fret numbers. */
+  numberY: number
   /** Centre of a fret's playing area. Fret 0 is the open string. */
   fretX: (fret: number) => number
   /** The wire at the end of a fret. Wire 0 is the nut. */
@@ -29,12 +31,17 @@ export interface NeckGeometry {
   nameX: number
 }
 
-export function neckGeometry(leftHanded: boolean): NeckGeometry {
+export function neckGeometry(leftHanded: boolean, stringCount = 6): NeckGeometry {
+  const bottom = TOP + ROW * (stringCount - 1)
   const place = (x: number) => (leftHanded ? NECK_WIDTH - x : x)
   return {
+    top: TOP,
+    bottom,
+    height: bottom + 52,
+    numberY: bottom + 38,
     fretX: (fret) => place(NAME_COLUMN + CELL * (fret + 0.5)),
     wireX: (fret) => place(NAME_COLUMN + CELL * (fret + 1)),
-    stringY: (string) => TOP + ROW * (5 - string),
+    stringY: (string) => bottom - ROW * string,
     nameX: place(12),
   }
 }
@@ -53,7 +60,7 @@ function smoothEdge(frets: number[], outward: -1 | 1): number[] {
   })
 }
 
-/** Outline around the outermost notes of every string. Always 12 points, so one shape can morph into another. */
+/** Outline around the outermost notes of every string. Every shape has the same number of points, so one can morph into another. */
 export function contourPath(shape: Shape, { fretX, stringY }: NeckGeometry): string {
   const nutSide = smoothEdge(shape.strings.map((frets) => frets[0]!), -1)
   const bridgeSide = smoothEdge(shape.strings.map((frets) => frets.at(-1)!), 1)

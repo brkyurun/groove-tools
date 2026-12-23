@@ -73,8 +73,12 @@ describe('App', () => {
     const tempo = () => screen.getByLabelText<HTMLInputElement>('Tempo in beats per minute')
     await userEvent.click(screen.getByRole('button', { name: 'Faster' }))
     expect(tempo().value).toBe('95')
-    await userEvent.clear(tempo())
-    await userEvent.type(tempo(), '999{Enter}')
+    // Clicking selects what's there, so typing replaces it. That has to work a second time too.
+    await userEvent.click(tempo())
+    await userEvent.keyboard('133')
+    expect(tempo().value).toBe('133')
+    await userEvent.click(tempo())
+    await userEvent.keyboard('999{Enter}')
     expect(tempo().value).toBe('240')
     cleanup()
     open()
@@ -86,7 +90,7 @@ describe('App', () => {
     const slider = (name: string) => screen.getByRole<HTMLInputElement>('slider', { name: new RegExp(`^${name}`) })
     fireEvent.click(screen.getByRole('button', { name: 'Volume' }))
     fireEvent.change(slider('Click'), { target: { value: '100' } })
-    expect(slider('Notes').value).toBe('70')
+    expect(slider('Guitar').value).toBe('70')
     cleanup()
     open()
     fireEvent.click(screen.getByRole('button', { name: 'Volume' }))
@@ -140,6 +144,14 @@ describe('App', () => {
   it('describes the shape in words', () => {
     open()
     expect(document.getElementById('neck-description')!.textContent).toContain('String 6: A fret 5, C fret 8.')
+  })
+
+  it('keeps a named tuning when Done is pressed instead of Save', async () => {
+    open('/?tuning=36-45-50-55-59-64')
+    await pick('Tuning', 'Adjust strings')
+    await userEvent.type(screen.getByLabelText('Tuning name'), 'Low C ')
+    await userEvent.click(screen.getByRole('button', { name: 'Done' }))
+    expect(screen.getByRole('button', { name: 'Tuning: Low C' })).toBeTruthy()
   })
 
   it('explains when a tuning has no playable shapes', () => {

@@ -8,7 +8,7 @@ function run(timing: Timing, until: number, onAdvance?: (time: number) => void) 
   const scheduler = new Scheduler(
     [40, 43, 45],
     () => timing,
-    { note: (midi, time) => notes.push([midi, round(time)]), click: (time, accent) => clicks.push([round(time), accent]) },
+    { note: ([midi], time) => notes.push([midi!, round(time)]), click: (time, accent) => clicks.push([round(time), accent]) },
     0,
   )
   for (let t = 0.1; t <= until + 0.1; t += 0.1) {
