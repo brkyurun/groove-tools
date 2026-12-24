@@ -1,0 +1,97 @@
+.google {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  height: 40px;
+  padding: 0 16px 0 12px;
+  border: 1px solid var(--google-edge);
+  border-radius: 20px;
+  background: var(--google);
+  color: var(--on-google);
+  font: 500 14px/20px 'Google Sans', Roboto, arial, sans-serif;
+  letter-spacing: 0.25px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.google svg {
+  width: 20px;
+  height: 20px;
+}
+.google:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.account {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 8px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--wire);
+}
+.account p {
+  margin: 0;
+}
+.account .note-line:empty,
+.account-hint .note-line:empty {
+  /* Stays in place, or screen readers miss what appears in it. */
+  margin-top: -8px;
+}
+.account-who {
+  display: grid;
+}
+.account-who span {
+  overflow: hidden;
+  color: var(--text-2);
+  font-size: 14px;
+  text-overflow: ellipsis;
+}
+.account-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+}
+.account > .account-actions .quiet:first-child {
+  margin-left: -12px;
+}
+.account [role='group'] {
+  display: grid;
+  gap: 8px;
+}
+
+.notice:not(:empty) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+  padding: 10px 12px 10px 16px;
+  border-radius: 14px;
+  background: var(--shape);
+}
+.notice p {
+  flex: 1 1 280px;
+  margin: 0;
+}
+
+.account-hint {
+  max-width: 64ch;
+  margin-top: 32px;
+  padding-top: 16px;
+  border-top: 1px solid var(--wire);
+  color: var(--text-2);
+}
+.account-hint p {
+  margin: 0 0 12px;
+}
+@media print {
+  .notice {
+    display: none !important;
+  }
+}
+/* The usual background would vanish on a panel of the same colour. */
+.account .option {
+  background: var(--highlight);
+}

@@ -1,0 +1,79 @@
+.tuning-editor {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 24px;
+  margin: 12px 0 8px;
+  padding: 10px 4px 10px 12px;
+  border-radius: 14px;
+  background: var(--surface);
+}
+.tuning-strings {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+}
+.tuning-string {
+  display: flex;
+  align-items: center;
+}
+.tuning-note {
+  min-width: 2.4em;
+  text-align: center;
+  font-size: 18px;
+  font-weight: 600;
+}
+.tuning-note small {
+  margin-left: 1px;
+  color: var(--text-2);
+  font-size: 12px;
+  font-weight: 400;
+}
+.tuning-actions,
+.tuning-actions form {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.field {
+  width: 11.5em;
+  height: 40px;
+  padding: 0 12px;
+  border: 1px solid var(--dot);
+  border-radius: 10px;
+  background: var(--page);
+  color: inherit;
+  font: inherit;
+}
+.field::placeholder {
+  color: var(--text-2);
+}
+
+@media (max-width: 720px) {
+  .tuning-editor {
+    padding: 12px;
+  }
+  .tuning-strings {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, auto);
+    justify-content: space-around;
+  }
+  .round {
+    width: 40px;
+    height: 40px;
+  }
+  .tuning-actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .tuning-actions form {
+    flex: 1;
+    min-width: 0;
+  }
+  .field {
+    flex: 1;
+    width: 0;
+  }
+}

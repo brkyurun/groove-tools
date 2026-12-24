@@ -1,0 +1,183 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+/* Keeps the page from shifting sideways between long and short screens. */
+html {
+  scrollbar-gutter: stable;
+}
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--text);
+  font: 400 16px/1.5 var(--font);
+  -webkit-font-smoothing: antialiased;
+}
+button {
+  font: inherit;
+  color: inherit;
+  /* Quick repeated taps are presses, not a request to zoom. */
+  touch-action: manipulation;
+}
+:focus-visible {
+  outline: 2px solid var(--root);
+  outline-offset: 2px;
+}
+
+.app {
+  --gutter: clamp(16px, 3vw, 48px);
+  display: grid;
+  /* The account notice (empty most of the time), the header, and the page. */
+  grid-template-rows: auto auto 1fr;
+  min-height: 100dvh;
+  max-width: 1480px;
+  margin: 0 auto;
+  padding: 20px var(--gutter) 32px;
+}
+.wordmark {
+  font-weight: 600;
+}
+.explorer {
+  /* Hung from the top, so opening the tuning editor doesn't move the heading. */
+  margin-top: clamp(16px, 16dvh, 180px);
+  min-width: 0;
+}
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 24px;
+  min-height: 40px;
+}
+
+.title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 0.22em;
+  margin: 0;
+  font-size: clamp(32px, 4.4vw, 56px);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+}
+
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  margin: 0 -12px;
+}
+.quiet {
+  min-height: 40px;
+  border: 0;
+  border-radius: 20px;
+  padding: 0 12px;
+  background: none;
+  color: var(--text-2);
+  cursor: pointer;
+}
+@media (hover: hover) {
+  .quiet:hover {
+    background: var(--hover);
+    color: var(--text);
+  }
+}
+.quiet[aria-pressed='true'] {
+  color: var(--text);
+  font-weight: 600;
+}
+.quiet:disabled {
+  opacity: 0.35;
+  cursor: default;
+  background: none;
+}
+
+.round {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--highlight);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+@media (hover: hover) {
+  .round:hover {
+    background: var(--shape);
+  }
+}
+.round:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.stepper {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: -12px;
+}
+.stepper-label {
+  min-width: 7em;
+  text-align: center;
+}
+.note-line {
+  color: var(--text-2);
+  margin: 0;
+}
+.strong {
+  color: var(--text);
+  font-weight: 600;
+}
+.spelling {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 12px;
+}
+.spelling .quiet {
+  margin-right: -12px;
+}
+
+.below {
+  margin-top: 4px;
+}
+@media (max-width: 720px) {
+  .explorer {
+    margin-top: 20px;
+  }
+  /* Side by side, two sets of choices read as one. */
+  .row > .choices {
+    flex-basis: 100%;
+  }
+  .below {
+    row-gap: 8px;
+  }
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* A phone on its side. The neck matters most, so everything around it closes up. */
+@media (max-height: 500px) {
+  .app {
+    padding-top: 8px;
+  }
+  .explorer {
+    margin-top: 0;
+  }
+  .title {
+    font-size: 28px;
+  }
+}

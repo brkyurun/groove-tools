@@ -1,0 +1,7 @@
+# Copy to .dev.vars, which stays on your computer. Only signing in needs these.
+BETTER_AUTH_URL=http://localhost:5173
+# Any long random text: openssl rand -base64 32
+BETTER_AUTH_SECRET=
+# From the Google Cloud console, under Clients
+GOOGLE_CLIENT_ID=
+GOOGLE_CLIENT_SECRET=

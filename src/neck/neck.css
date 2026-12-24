@@ -1,0 +1,180 @@
+.neck-scroller {
+  position: relative;
+  /* Lets the neck run to the screen edges when it scrolls. */
+  margin: 8px calc(-1 * var(--gutter));
+  padding: 0 var(--gutter);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.neck {
+  display: block;
+  width: 100%;
+  min-width: 940px;
+  height: auto;
+}
+
+.contour {
+  transition:
+    d 260ms cubic-bezier(0.3, 0, 0.1, 1),
+    fill 160ms,
+    stroke 160ms;
+}
+.contour-current {
+  fill: var(--shape);
+  stroke: var(--shape);
+}
+.contour-neighbour {
+  fill: var(--neighbour);
+  stroke: var(--neighbour);
+}
+.contour-link {
+  cursor: pointer;
+}
+@media (hover: hover) {
+  .contour-link:hover {
+    fill: var(--neighbour-hover);
+    stroke: var(--neighbour-hover);
+  }
+}
+
+/* Lines sit above the neighbours but must not block clicks on them. */
+.wires,
+.strings {
+  pointer-events: none;
+}
+.wires line {
+  stroke: var(--wire);
+}
+.wires .nut {
+  stroke: var(--nut);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+.strings line {
+  stroke: var(--string);
+}
+
+.string-names text {
+  fill: var(--text-2);
+  font-size: 13px;
+}
+.fret-numbers text {
+  fill: var(--text-2);
+  font-size: 12px;
+}
+.fret-numbers .marker {
+  fill: var(--text);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.dot {
+  fill: var(--dot);
+}
+.note-body {
+  fill: var(--note);
+}
+.note text {
+  fill: var(--on-note);
+  font-size: 14px;
+  font-weight: 500;
+}
+.note-root .note-body {
+  fill: var(--root);
+}
+.note-root text {
+  fill: var(--on-root);
+  font-weight: 600;
+}
+.note-ring {
+  fill: none;
+  stroke: var(--root);
+  stroke-width: 1.5;
+}
+
+.note,
+.note-outside {
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.note-target {
+  fill: transparent;
+}
+.note-body,
+.note-ring,
+.dot {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition:
+    transform 180ms ease-out,
+    fill 180ms ease-out;
+}
+.note text {
+  pointer-events: none;
+}
+
+/* Lights up at once and settles slowly, like the string itself. Strong enough to follow from a music stand. */
+.sounding .note-body {
+  fill: var(--text);
+  transform: scale(1.3);
+  transition-duration: 0ms;
+}
+.sounding.note text {
+  fill: var(--page);
+  font-weight: 700;
+}
+.sounding .note-ring {
+  transform: scale(1.34);
+  transition-duration: 0ms;
+}
+.sounding .dot {
+  transform: scale(2);
+  transition-duration: 0ms;
+  fill: var(--note);
+}
+/* A round ring instead of the browser's square one. */
+.notes :focus-visible {
+  outline: none;
+}
+.notes :focus-visible .note-target {
+  stroke: var(--text);
+  stroke-width: 2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contour,
+  .note-body,
+  .note-ring,
+  .dot {
+    transition: none;
+  }
+}
+
+/* Finding notes on a blank neck. */
+.spot {
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.spot-ghost {
+  fill: transparent;
+}
+@media (hover: hover) {
+  .spot:hover .spot-ghost {
+    fill: var(--shape);
+  }
+}
+.miss {
+  fill: none;
+  stroke: var(--root);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.in-play {
+  fill: var(--shape);
+}
+.out-of-play {
+  fill: var(--page);
+  opacity: 0.72;
+}

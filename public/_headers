@@ -1,0 +1,8 @@
+# Sent with every page. The long code allows the one script inside index.html, and a test checks that it still matches.
+/*
+  Content-Security-Policy: default-src 'none'; script-src 'self' 'sha256-mfY6iqXcVlU9SCVIr9EY2F4gSn2b1qIyrCQrNEOzwZs='; style-src 'self'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  Permissions-Policy: camera=(), geolocation=(), microphone=()
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Content-Type-Options: nosniff
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable

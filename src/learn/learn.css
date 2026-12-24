@@ -1,0 +1,332 @@
+.learn {
+  width: 100%;
+  min-width: 0;
+  margin: clamp(16px, 7dvh, 72px) auto 0;
+}
+.learn h1:focus {
+  outline: none;
+}
+
+/* Setlist */
+.setlist {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+.chapter {
+  display: grid;
+  grid-template-columns: 2.2em minmax(0, 1fr);
+  padding: 14px 0;
+  border-top: 1px solid var(--wire);
+  color: var(--text-2);
+}
+.chapter:first-child {
+  border-top: 0;
+}
+.chapter-number {
+  font-size: 18px;
+  line-height: 32px;
+}
+.chapter h2 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 32px;
+}
+.chapter-open,
+.chapter-done {
+  color: var(--text);
+}
+.chapter-open:not(.chapter-done) h2 {
+  font-size: clamp(30px, 4vw, 44px);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+.chapter-open:not(.chapter-done) .chapter-number {
+  line-height: clamp(35px, 4.6vw, 51px);
+}
+/* Crossed off with a marker, as on a real setlist. */
+.chapter-done h2 span:first-child {
+  background: linear-gradient(var(--root), var(--root)) no-repeat 0 56% / 100% 3px;
+}
+.lessons {
+  margin: 10px 0 6px -12px;
+  padding: 0;
+  list-style: none;
+}
+.lesson-link {
+  display: grid;
+  grid-template-columns: 1.4em 1fr auto;
+  align-items: center;
+  width: 100%;
+  min-height: 48px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+}
+@media (hover: hover) {
+  .lesson-link:hover {
+    background: var(--hover);
+  }
+}
+.lesson-next {
+  background: var(--shape);
+  font-weight: 600;
+}
+@media (hover: hover) {
+  .lesson-next:hover {
+    background: var(--shape);
+  }
+}
+.lesson-next .note-line {
+  color: inherit;
+  font-weight: 400;
+}
+.lesson-mark {
+  color: var(--root);
+  font-weight: 600;
+}
+.guitar-line {
+  max-width: 760px;
+  margin: 20px auto 0;
+}
+
+/* A lesson */
+.lesson-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 0 20px -12px;
+}
+.lesson-top .quiet {
+  flex: none;
+}
+/* The marks shrink on narrow phones, so the way back stays on one line. */
+.lesson-steps li {
+  min-width: 24px;
+}
+.lesson-steps {
+  display: flex;
+  min-width: 0;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.lesson-steps button {
+  display: block;
+  width: 36px;
+  max-width: 100%;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  background: linear-gradient(var(--string), var(--string)) no-repeat center / 100% 6px;
+  cursor: pointer;
+}
+.lesson-steps .reached button {
+  background-image: linear-gradient(var(--note), var(--note));
+}
+.lesson-title {
+  margin: 0 0 8px;
+  font-size: clamp(28px, 3.6vw, 44px);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.012em;
+}
+.lesson-text {
+  max-width: 64ch;
+  margin: 0 0 12px;
+  font-size: 18px;
+}
+.lesson-text p {
+  margin: 0 0 12px;
+}
+.deeper {
+  max-width: 64ch;
+  margin: 8px 0 12px;
+}
+.deeper summary {
+  width: fit-content;
+  padding: 10px 0;
+  text-decoration: underline;
+  text-decoration-color: var(--string);
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+@media (hover: hover) {
+  .deeper summary:hover {
+    text-decoration-color: currentColor;
+  }
+}
+.deeper p {
+  margin: 0 0 12px;
+  font-size: 17px;
+}
+.lesson-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  min-height: 44px;
+}
+.options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.option {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 22px;
+  background: var(--surface);
+  cursor: pointer;
+}
+@media (hover: hover) {
+  .option:hover {
+    background: var(--highlight);
+  }
+}
+.option[aria-pressed='true'] {
+  background: var(--shape);
+  font-weight: 600;
+}
+.option svg {
+  width: 12px;
+  height: 12px;
+  fill: currentColor;
+}
+.find-message {
+  margin: 0;
+  font-size: 18px;
+}
+.find-done {
+  font-weight: 600;
+}
+.check h2 {
+  max-width: 64ch;
+  margin: 4px 0 14px;
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1.3;
+}
+.check h2:focus {
+  outline: none;
+}
+/* One under the other, so marking an answer never pushes another onto a new line. */
+.check .answers {
+  flex-direction: column;
+  align-items: flex-start;
+}
+.check .option {
+  text-align: left;
+}
+.option[aria-disabled='true'] {
+  cursor: default;
+}
+.option-right {
+  background: var(--shape);
+  font-weight: 600;
+}
+.option-wrong {
+  text-decoration: line-through;
+}
+.check .play {
+  margin: 0;
+}
+/* Room for the explanation from the start, so answering doesn't move the page. A narrow phone needs more lines. */
+.check-because {
+  min-height: 3em;
+  margin-top: 14px;
+}
+.rate {
+  margin-top: 28px;
+}
+.rate p {
+  margin: 0 0 8px;
+}
+.lesson-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 28px;
+}
+.lesson-actions .play {
+  margin: 0;
+  justify-content: center;
+}
+
+/* Choosing a guitar */
+.guitar {
+  max-width: 560px;
+  margin: 0 auto;
+}
+.guitar-strings {
+  margin: 20px 0 8px -12px;
+}
+.guitar-strings .quiet[aria-pressed='true'] {
+  background: var(--shape);
+}
+.guitar-tunings {
+  margin: 0 0 20px -12px;
+  padding: 0;
+  list-style: none;
+}
+.guitar-tunings button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 48px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  font-size: 18px;
+  cursor: pointer;
+}
+@media (hover: hover) {
+  .guitar-tunings button:hover {
+    background: var(--hover);
+  }
+}
+.guitar-tunings button[aria-pressed='true'] {
+  background: var(--shape);
+  font-weight: 600;
+}
+.guitar-cancel {
+  margin: 12px 0 0 -12px;
+}
+
+@media (max-width: 720px) {
+  .learn {
+    margin-top: 16px;
+  }
+  .check-because {
+    min-height: 6em;
+  }
+}
+@media (max-height: 500px) {
+  .learn {
+    margin-top: 0;
+  }
+  .lesson-top {
+    margin-bottom: 0;
+  }
+  .lesson-title {
+    margin-bottom: 0;
+    font-size: 24px;
+  }
+  .lesson-text {
+    margin-bottom: 4px;
+    font-size: 16px;
+  }
+}

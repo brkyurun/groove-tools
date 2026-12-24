@@ -1,0 +1,127 @@
+.practice {
+  max-width: 760px;
+  margin: 0 auto;
+}
+.today .play {
+  justify-content: center;
+}
+
+.standing {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px 48px;
+  margin: 40px 0 24px;
+}
+.standing h2 {
+  margin: 0 0 12px;
+  font-size: 18px;
+  font-weight: 600;
+}
+.meter {
+  height: 32px;
+  display: grid;
+  align-items: center;
+  background: linear-gradient(var(--string), var(--string)) no-repeat center / 100% 6px;
+}
+.meter span {
+  height: 6px;
+  background: var(--note);
+}
+
+/* The week as seven notes on one string. */
+.week {
+  display: flex;
+  justify-content: space-between;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  background: linear-gradient(var(--string), var(--string)) no-repeat center / 100% 1px;
+}
+.week li {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--page);
+  box-shadow: inset 0 0 0 1px var(--dot);
+  color: var(--text-2);
+  font-size: 14px;
+}
+.week .done {
+  background: var(--note);
+  box-shadow: none;
+  color: var(--on-note);
+  font-weight: 600;
+}
+.week .is-today {
+  outline: 2px solid var(--root);
+  outline-offset: 2px;
+}
+.standing .note-line {
+  margin-top: 8px;
+}
+.standing .picker-button {
+  color: var(--text);
+}
+
+.activities {
+  margin: 0 -12px;
+  padding: 0;
+  list-style: none;
+}
+.activities li {
+  border-top: 1px solid var(--wire);
+}
+.activity {
+  display: grid;
+  gap: 2px;
+  width: 100%;
+  padding: 14px 12px;
+  border: 0;
+  background: none;
+  font-size: 20px;
+  text-align: left;
+  cursor: pointer;
+}
+.activity .note-line {
+  font-size: 16px;
+}
+@media (hover: hover) {
+  .activity:hover {
+    background: var(--hover);
+  }
+}
+
+.step-mark {
+  display: block;
+  width: 36px;
+  height: 6px;
+  background: var(--string);
+}
+.reached .step-mark {
+  background: var(--note);
+}
+.lesson-top:focus {
+  outline: none;
+}
+
+.prompt {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  margin: 8px 0 16px;
+}
+.prompt p {
+  max-width: 60ch;
+  margin: 0;
+  font-size: 18px;
+}
+
+@media (max-width: 720px) {
+  .standing {
+    grid-template-columns: 1fr;
+    margin: 28px 0 20px;
+  }
+}

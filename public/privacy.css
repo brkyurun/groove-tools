@@ -1,0 +1,33 @@
+:root {
+  color-scheme: light dark;
+}
+body {
+  margin: 0;
+  background: light-dark(#f1f0f5, #17201e);
+  color: light-dark(#1d2a26, #e8f0ec);
+  font: 18px/1.5 system-ui, sans-serif;
+}
+main {
+  max-width: 64ch;
+  margin: 0 auto;
+  padding: 24px 16px 64px;
+}
+h1 {
+  font-size: 36px;
+  line-height: 1.15;
+}
+h2 {
+  margin: 32px 0 8px;
+  font-size: 22px;
+}
+p,
+ul {
+  margin: 0 0 12px;
+}
+a {
+  color: inherit;
+}
+.date {
+  margin-top: 32px;
+  color: light-dark(#5e6664, #9dada7);
+}

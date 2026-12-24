@@ -1,0 +1,27 @@
+.popover {
+  position: relative;
+}
+.popover-panel {
+  position: absolute;
+  z-index: 10;
+  top: calc(100% + 6px);
+  right: 12px;
+  display: grid;
+  gap: 4px;
+  width: 280px;
+  padding: 16px;
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: var(--lift);
+}
+
+.popover-menu {
+  gap: 0;
+  width: 160px;
+  padding: 6px;
+}
+.popover-menu .quiet {
+  border-radius: 8px;
+  color: var(--text);
+  text-align: left;
+}

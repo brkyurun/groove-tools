@@ -1,0 +1,89 @@
+.popover-panel fieldset {
+  margin: 0 0 4px;
+  padding: 0;
+  border: 0;
+}
+.popover-panel legend {
+  padding: 0 0 8px;
+}
+.settings-choices {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+}
+.settings-choices label {
+  position: relative;
+  cursor: pointer;
+}
+.settings-choices input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+.settings-choices span {
+  display: grid;
+  place-items: center;
+  min-height: 40px;
+  border-radius: 10px;
+  background: var(--highlight);
+}
+.settings-choices :checked + span {
+  background: var(--shape);
+  font-weight: 600;
+}
+.settings-choices :focus-visible + span {
+  outline: 2px solid var(--root);
+  outline-offset: 2px;
+}
+.settings-check {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+  cursor: pointer;
+}
+.settings-check input {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--note);
+}
+.popover-panel a {
+  display: flex;
+  align-items: center;
+  min-height: 40px;
+  color: var(--text-2);
+}
+
+.settings-keys dl {
+  margin: 0 0 8px;
+  color: var(--text-2);
+  font-size: 14px;
+}
+.settings-keys dl div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 28px;
+}
+.settings-keys dd {
+  margin: 0;
+}
+.settings-keys kbd {
+  display: inline-block;
+  min-width: 24px;
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: var(--highlight);
+  color: var(--text);
+  font: inherit;
+  text-align: center;
+}
+/* No keyboard to use them with. */
+@media (hover: none) and (pointer: coarse) {
+  .settings-keys {
+    display: none;
+  }
+}
