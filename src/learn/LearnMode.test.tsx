@@ -105,6 +105,43 @@ describe('Learn', () => {
     expect(screen.getByText('3 to go')).toBeTruthy()
   })
 
+  it('explains a wrong answer, points to its lesson, and lets you carry on', async () => {
+    open('/?mode=learn&lesson=1.7&step=1')
+    await chooseGuitar()
+    await click('Five')
+    expect(screen.getByText(/^Not quite\. An octave is twelve half steps/)).toBeTruthy()
+    expect(screen.getByRole('button', { name: /Twelve, the right answer/ })).toBeTruthy()
+    // Nobody has to answer.
+    expect(screen.getByRole('button', { name: 'Skip the questions' })).toBeTruthy()
+    // The first answer is the one that counts.
+    await click(/^Seven/)
+    await click('Next question')
+    for (const right of ['A new bar starts here', 'No two neighbours are one half step apart', 'The third and second', 'The one seven half steps up']) {
+      await click(right)
+      expect(screen.getByText(/^Yes\./)).toBeTruthy()
+      await click(/^(Next question|See how it went)$/)
+    }
+    expect(screen.getByRole('heading', { name: '4 of 5 right' })).toBeTruthy()
+    expect(screen.getByRole('button', { name: 'Continue' })).toBeTruthy()
+    await click('One note is enough')
+    expect(screen.getByRole('heading', { name: 'The same note, higher up' })).toBeTruthy()
+  })
+
+  it('keeps chapters open for anyone who got there before new lessons were added', async () => {
+    const finish = (ids: string[]) =>
+      localStorage.setItem('groove-tools-progress', JSON.stringify(ids.map((id) => ({ type: 'lesson', id, at: '2026-12-23T10:00:00.000Z', rating: 'close' }))))
+    finish(['1.1', '1.2', '1.3', '1.4'])
+    open('/?mode=learn')
+    await chooseGuitar()
+    expect(screen.getByRole('button', { name: /Count the distance/ })).toBeTruthy()
+    expect(screen.getByText('Finish Distance to open this')).toBeTruthy()
+    cleanup()
+    finish(['3.1'])
+    open('/?mode=learn')
+    expect(screen.getByRole('button', { name: /Halfway/ })).toBeTruthy()
+    expect(screen.getByText('Finish The evil note to open this')).toBeTruthy()
+  })
+
   it('switches modes and brings Free mode back as it was', async () => {
     open('/?key=D&scale=dorian')
     await click('Learn')

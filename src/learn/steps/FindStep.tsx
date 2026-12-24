@@ -4,13 +4,14 @@ import { FindNeck, spotId } from '../../neck/FindNeck'
 import { aboutMissed, useFinding } from '../../neck/useFinding'
 import { openStringNames } from '../../theory/tunings'
 import type { Step } from '../types'
-import { fillNames, findTargets, LESSON_STRINGS } from '../view'
+import { fillNames, findStrings, findTargets } from '../view'
 import { NoSound, type StepProps } from './shared'
 
 type Props = StepProps & { step: Extract<Step, { kind: 'find' }> }
 
 export function FindStep({ step, view, tuning, preferences }: Props) {
   const from = step.from ?? 0
+  const strings = findStrings(step, view)
   const targets = useMemo(() => findTargets(step, view), [step, view])
   // Starts at the nut: open strings can be answers, and are easy to miss off-screen.
   const { found, missed, lookAt, left, tap, showOne } = useFinding(targets, from)
@@ -25,8 +26,8 @@ export function FindStep({ step, view, tuning, preferences }: Props) {
         title={fillNames(step.title, view)}
         stringNames={openStringNames(tuning)}
         leftHanded={preferences.leftHanded}
-        region={{ strings: step.strings ?? LESSON_STRINGS, from, to: step.upTo }}
-        isTinted={step.strings !== undefined}
+        region={{ strings, from, to: step.upTo }}
+        isTinted={strings[1] - strings[0] < 3}
         shown={found}
         labels="names"
         missed={missed && spotId(missed)}

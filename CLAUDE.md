@@ -13,7 +13,7 @@ Web app for guitar players. Free mode shows scale shapes for any 6 or 7-string t
 - `src/theory/` music rules in plain TypeScript, no React. Shapes are always calculated from the tuning, never stored.
 - `src/state/route.ts` decides which mode is open. Free mode has no `mode` in its address, so old links keep working.
 - `src/state/progress.ts` saves facts about what was finished and when. Totals are worked out from facts and never stored.
-- `src/learn/` the course. Lessons are data in `chapters/`, made of `hear` (the shape played up and down), `why` (with optional `deeper` theory), `find`, `play` (looped over the metronome, to play along with) and `jam` (improvising over a metronome) steps; a new chapter should need no new code.
+- `src/learn/` the course. Lessons are data in `chapters/`, made of `hear` (the shape played up and down), `why` (with optional `deeper` theory), `find`, `play` (looped over the metronome, to play along with), `check` (questions, at the end of a chapter) and `jam` (improvising over a metronome) steps; a new chapter should need no new code.
 - `src/free/` Free mode.
 - `src/practice/` Practice mode. `tasks.ts` picks what to do, `schedule.ts` decides when it comes back, `rewards.ts` works out EXP, levels and the week. All three are plain functions of saved facts and take the time and randomness as arguments. `Session.tsx` runs any list of tasks.
 - `src/state/explorer.ts` turns a player's selection into everything the screen shows, and replaces choices that no longer exist.
@@ -38,7 +38,9 @@ Web app for guitar players. Free mode shows scale shapes for any 6 or 7-string t
 - Single-key shortcuts live in `useShortcuts.ts` and are listed in Settings from the same table. They must never take a key from a focused control.
 - A player's own rating may change what comes back and how fast, never how much EXP it earns. Recall is graded by the app.
 - Save settings through `prefer`, which writes only what changed, so open tabs don't undo each other.
-- Lessons may never rely on something said only in `deeper`. Check its facts against a source before writing it.
+- Every factual statement in a lesson has a line in `docs/lesson-facts.md`, copied word for word, with a source somebody has read, or "Calculated". Word anything else as an opinion ("many people", "often"). A test compares the two.
+- A lesson teaches one new idea in five steps or fewer, with about 160 words outside `deeper`. Lessons may never rely on something said only in `deeper`, and checks never ask about it.
+- A check never blocks anyone. A chapter opens once the last lesson before the previous chapter's check is finished, and never locks again. New lessons go before that last one.
 - Lesson text uses {1}, {b3} and so on for note names. Lesson, recall, route and prompt ids are saved in progress and must not change meaning.
 - Hover styles go inside `@media (hover: hover)`, or they stick after a tap on phones.
 - The player hands the sound back a few seconds after the last note. Leaving it on keeps a phone's own music paused.

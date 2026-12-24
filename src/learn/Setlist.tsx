@@ -1,6 +1,6 @@
 import { goTo } from '../state/route'
 import { findPreset, openStringNames, type Tuning } from '../theory/tunings'
-import { CHAPTERS } from './course'
+import { CHAPTERS, isCheck } from './course'
 import type { Chapter } from './types'
 
 interface Props {
@@ -11,6 +11,18 @@ interface Props {
 
 const isDone = (chapter: Chapter, finished: ReadonlySet<string>) =>
   chapter.lessons.length > 0 && chapter.lessons.every((l) => finished.has(l.id))
+
+/** The last lesson before the check, since a check never holds anyone back. */
+const closing = (chapter: Chapter) => chapter.lessons.filter((l) => !isCheck(l)).at(-1)
+
+/** Open once the chapter before it has been played to its end. Anything already started, or gone past, stays open. */
+function isLocked(index: number, finished: ReadonlySet<string>): boolean {
+  const before = CHAPTERS[index - 1]
+  if (!before) return false
+  if (CHAPTERS.slice(index).some((c) => c.lessons.some((l) => finished.has(l.id)))) return false
+  const last = closing(before)
+  return !last || !finished.has(last.id)
+}
 
 /** The course as a setlist: finished chapters are crossed off, and the current one is open. */
 export function Setlist({ finished, tuning, onChangeGuitar }: Props) {
@@ -23,7 +35,7 @@ export function Setlist({ finished, tuning, onChangeGuitar }: Props) {
         {CHAPTERS.map((chapter, i) => {
           const done = isDone(chapter, finished)
           const before = CHAPTERS[i - 1]
-          const locked = before !== undefined && !isDone(before, finished)
+          const locked = isLocked(i, finished)
           const written = chapter.lessons.length > 0
           const open = written && !locked
           return (
@@ -35,7 +47,7 @@ export function Setlist({ finished, tuning, onChangeGuitar }: Props) {
                   {done && <span className="visually-hidden">, finished</span>}
                 </h2>
                 <p className="note-line">
-                  {!written ? 'Still being written' : locked ? `Finish ${before.title} to open this` : chapter.promise}
+                  {!written ? 'Still being written' : locked ? `Finish ${before!.title} to open this` : chapter.promise}
                 </p>
                 {open && (
                   <ul className="lessons">

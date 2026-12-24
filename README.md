@@ -25,7 +25,7 @@ A session of about ten minutes: three things to find from memory, one route betw
 
 ## Learn mode
 
-A ten-chapter setlist, of which the first five are written. Each lesson joins a scale, why it sounds the way it does, and a strategy for coming up with ideas. You hear the shape played up and down, find its notes on the neck, play it along with the app, then improvise over a metronome with one idea to try. "Dig deeper" has more theory for the curious. Everything matches your guitar, 6 or 7 strings, in any standard-type tuning.
+A ten-chapter setlist, of which the first five are written. Each lesson joins a scale, why it sounds the way it does, and a strategy for coming up with ideas. You hear the shape played up and down, find its notes on the neck, play it along with the app, then improvise over a metronome with one idea to try. Every chapter ends with a short check, which points back to anything worth another look. "Dig deeper" has more theory for the curious, and [every fact has its source](docs/lesson-facts.md). Everything matches your guitar, 6 or 7 strings, in any standard-type tuning.
 
 There are no accounts. Settings, custom tunings and progress stay in your browser.
 

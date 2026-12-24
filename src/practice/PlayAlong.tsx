@@ -21,13 +21,15 @@ interface Props extends ModeProps {
   alongside?: Shape
   /** What the play button says. */
   action: string
+  /** Notes to each click. */
+  perClick?: number
   bpm: number
   onBpm: (bpm: number) => void
 }
 
-/** Loops notes over the metronome, two to a click, for playing along with. */
-export function PlayAlong({ view, title, tuning, labels, pitches, isMarked, alongside, action, bpm, onBpm, preferences, prefer }: Props) {
-  const player = usePlayer(pitches, { bpm, notesPerBeat: 2, loop: true, click: true }, preferences.volume)
+/** Loops notes over the metronome, for playing along with. */
+export function PlayAlong({ view, title, tuning, labels, pitches, isMarked, alongside, action, perClick = 2, bpm, onBpm, preferences, prefer }: Props) {
+  const player = usePlayer(pitches, { bpm, notesPerBeat: perClick, loop: true, click: true }, preferences.volume)
 
   return (
     <>

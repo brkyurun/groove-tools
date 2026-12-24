@@ -15,14 +15,15 @@ export const EVIL_NOTE: Chapter = {
         {
           kind: 'hear',
           title: 'Hear the new note',
-          text: 'This is the blues scale: the minor pentatonic you know, with ♭5 squeezed in between 4 and 5. Listen for the moment it turns sour.',
+          text: 'This is the usual blues scale: the minor pentatonic you know, with ♭5 squeezed in between 4 and 5. Listen for the moment it turns sour.',
         },
         {
           kind: 'why',
           title: 'Exactly in the middle',
           text: [
             '♭5 sits six half steps above home. An octave is twelve, so this note is exactly halfway. The distance is called a tritone.',
-            'The notes on either side of it, 4 and 5, both blend well with home. ♭5 grates against it. Listen to all three:',
+            'The notes on either side of it, 4 and 5, both blend well with home. ♭5 grates against it.',
+            'Blending is not the same as sounding finished: 4 blends, but still wants to move. Listen to all three:',
           ],
           compare: [
             { name: '4', play: against(5) },
@@ -34,7 +35,7 @@ export const EVIL_NOTE: Chapter = {
             text: [
               'Every note contains quieter, higher notes called overtones. When two notes share some of them, they blend. A fifth shares many. A tritone shares almost none, and several land so close together that they clash.',
               'Some of this may be learned. Researchers still disagree about how much of our taste for smooth sounds we are born with, and how much comes from the music we grow up with.',
-              'You may have heard that the church banned this sound as the devil in music. There is no evidence of a ban. The nickname shows up in music books from the early 1700s, as a warning to students that the interval was harsh and hard to handle.',
+              'You may have heard that the church banned this sound as the devil in music. There is no good evidence of a ban. The nickname does appear in music books from the early 1700s, but not only for this sound. It was used for other clashes too.',
             ],
           },
           show: ['1', 'b5'],
@@ -72,7 +73,7 @@ export const EVIL_NOTE: Chapter = {
           title: 'It wants to move',
           text: [
             'A tense note makes you wait for something. ♭5 has a way out on both sides: 4 is one half step below it, and 5 is one half step above.',
-            'Moving from a tense note to a calmer one is called resolving it. The smaller the step, the smoother it sounds.',
+            'Moving from a tense note to a calmer one is called resolving it. Tense notes often resolve by a single half step, as this one does.',
             '5 is a settled note, so rising to it sounds finished. 4 is a little restless itself, so falling to it keeps things moving. Hear both:',
           ],
           compare: [
@@ -80,11 +81,11 @@ export const EVIL_NOTE: Chapter = {
             { name: 'Down to 4', play: [[0], [0, 6], [0, 5]] },
           ],
           deeper: {
-            title: 'why half steps pull so hard',
+            title: 'notes that lean',
             text: [
-              'A half step is the smallest move from one fret to another. Because the note barely moves, the ear hears one voice shifting its weight, rather than two separate notes.',
+              'A note that leans towards its neighbour is called a tendency tone. The neighbour is usually one half step away, so the move can sound like one voice shifting its weight, rather than two separate notes.',
               'Much of classical harmony runs on this. The tension in a dominant seventh chord comes from a tritone between two of its notes, and each of them moves by a small step into the next chord.',
-              'Bends use the same pull. Push 4 up by two half steps and you slide right through ♭5 on the way to 5.',
+              'Bends use the same pull. Push 4 up by two half steps and you slide right through ♭5 on the way to 5. Blues players often stop at a pitch in between. Those are called blue notes, and no fret has them.',
             ],
           },
           show: ['4', 'b5', '5'],
@@ -129,8 +130,8 @@ export const EVIL_NOTE: Chapter = {
             title: 'passing notes',
             text: [
               'A note that fills the gap between two others is called a passing note. Between beats it is unaccented, and you hear movement more than a clash.',
-              'On the beat it is an accented passing note. The clash is easier to hear there, which is exactly why composers use it.',
-              'Filling gaps with half steps is called chromatic playing, from the Greek word for colour. Almost any note can pass, as long as it moves by a small step to a note that belongs.',
+              'On the beat it is an accented passing note. The clash is easier to hear there, which can be the whole point.',
+              'Filling gaps with half steps is called chromatic playing, from the Greek word for colour. Many notes can pass like this, as long as they move by a small step to a note that belongs.',
             ],
           },
           show: ['4', 'b5', '5'],
@@ -157,6 +158,53 @@ export const EVIL_NOTE: Chapter = {
       ],
     },
     {
+      id: '3.5',
+      title: 'Over the bar line',
+      minutes: 8,
+      scale: 'blues',
+      labels: 'degrees',
+      steps: [
+        {
+          kind: 'why',
+          title: 'Tension first, then the loud click',
+          text: [
+            'Written music draws a line between one bar and the next, called the bar line. Beat 4 comes just before it, and the loud click just after.',
+            'That makes beat 4 a good place for ♭5. It leaves the listener hanging for one beat, right before the strongest one.',
+            'Then let it go on the loud click. Move up to 5, and the tension and the bar end together.',
+          ],
+          deeper: {
+            title: 'notes that lead into beat 1',
+            text: [
+              'A phrase does not have to start on beat 1. Notes that lead into it are called a pickup, or an anacrusis.',
+              'You already know one. In "Happy Birthday", the word "happy" is the pickup, and the weight falls on "birth".',
+              'So a bar line shows you how to count, not where ideas begin and end. Many of them start before it and finish after it.',
+            ],
+          },
+          show: ['b5', '5'],
+        },
+        {
+          kind: 'find',
+          title: 'Find the pairs',
+          text: 'Tap every ♭5, and the 5 one fret above it, on the four lowest strings up to fret 7. There are six.',
+          degrees: ['b5', '5'],
+          upTo: 7,
+        },
+        {
+          kind: 'play',
+          title: 'Hear it cross the line',
+          text: 'One note to a click this time. Count along: the first ♭5 falls on beat 4, and 5 arrives on the loud click. Later on it falls on beat 2 as well. Listen for which one sounds more like an arrival.',
+          bpm: 70,
+          perClick: 1,
+        },
+        {
+          kind: 'jam',
+          title: 'Hang on beat 4',
+          text: 'Play what you like for three beats, put ♭5 on beat 4, and land on 5 with the loud click. Once you have it, try landing on home instead.',
+          bpm: 75,
+        },
+      ],
+    },
+    {
       id: '3.4',
       title: 'Choose your trouble',
       minutes: 8,
@@ -175,7 +223,7 @@ export const EVIL_NOTE: Chapter = {
             title: 'one sound, two names',
             text: [
               'The note halfway up has two names. Seen as a lowered 5 it is ♭5. Seen as a raised 4 it is ♯4. On a guitar both are the same fret.',
-              'Most scales use each letter once, and that decides the name. The blues scale has a 4, a 5 and the note between them, so one letter has to appear twice, and people write it either way. This app uses ♭5.',
+              'Seven-note scales use each letter once, and that decides the names. The blues scale has a 4, a 5 and the note between them, so one letter has to appear twice, and people write it either way. This app uses ♭5.',
               'That can look odd. When home is B♭, 5 is F, so ♭5 is written F♭, even though it is the same fret as E.',
             ],
           },
@@ -191,6 +239,71 @@ export const EVIL_NOTE: Chapter = {
           kind: 'jam',
           title: 'Three calm bars, one tense',
           text: 'Play three bars without ♭5. In the fourth, use it as much as you like. Then land on home at the next loud click.',
+          bpm: 80,
+        },
+      ],
+    },
+    {
+      id: '3.6',
+      title: 'Check: The evil note',
+      minutes: 6,
+      scale: 'blues',
+      labels: 'degrees',
+      steps: [
+        {
+          kind: 'find',
+          title: 'Every ♭5',
+          text: 'You found ♭5 on the four lowest strings. Now tap every ♭5 on all of them, up to fret 12.',
+          degrees: ['b5'],
+          upTo: 12,
+          strings: [0, -1],
+        },
+        {
+          kind: 'check',
+          title: 'What do you remember?',
+          text: 'Five short questions. Two of them go back to earlier chapters.',
+          questions: [
+            {
+              ask: 'How far above home is ♭5?',
+              options: ['Five half steps', 'Six half steps', 'Seven half steps'],
+              right: 1,
+              because: 'Six is exactly half of an octave. The distance is called a tritone.',
+              lesson: '3.1',
+            },
+            {
+              ask: 'Where can ♭5 go if it moves by one half step?',
+              options: ['Only down to 4', 'Only up to 5', 'Down to 4 or up to 5'],
+              right: 2,
+              because: 'It sits right between them. Rising to 5 sounds finished, and falling to 4 keeps things moving.',
+              lesson: '3.2',
+            },
+            {
+              ask: 'Where does ♭5 stand out the most?',
+              options: ['On the loud click', 'On beat 2', 'Between two clicks'],
+              right: 0,
+              because: 'The loud click counts most of all. Between clicks, the same note only passes by.',
+              lesson: '3.3',
+            },
+            {
+              ask: 'How many notes to a beat are triplets?',
+              options: ['Two', 'Three', 'Four'],
+              right: 1,
+              because: 'Triplets are three equal notes to a beat. Four are called sixteenth notes.',
+              lesson: '2.6',
+            },
+            {
+              ask: 'From which string on does a shape sit one fret higher than you might expect?',
+              options: ['The second', 'The fourth', 'The sixth'],
+              right: 0,
+              because: 'The third and second strings are only four half steps apart, so everything from the second string on moves up a fret.',
+              lesson: '1.6',
+            },
+          ],
+        },
+        {
+          kind: 'jam',
+          title: 'Put it together',
+          text: 'Stay calm for a few bars. Put ♭5 on beat 4, then let go on the loud click. Next time, make the listener wait a little longer.',
           bpm: 80,
         },
       ],

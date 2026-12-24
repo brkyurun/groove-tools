@@ -26,6 +26,8 @@ export const findLesson = (id: string | null): Lesson | undefined => LESSONS.fin
 
 export const scaleOfLesson = (id: string): string | undefined => findLesson(id)?.scale
 
+export const isCheck = (lesson: Lesson): boolean => lesson.steps.some((s) => s.kind === 'check')
+
 export const lessonAfter = (lesson: Lesson): Lesson | undefined => LESSONS[LESSONS.indexOf(lesson) + 1]
 
 export const chapterOf = (lesson: Lesson): Chapter => CHAPTERS.find((c) => c.lessons.includes(lesson))!

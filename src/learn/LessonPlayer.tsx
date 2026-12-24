@@ -5,6 +5,7 @@ import type { Fact, Rating } from '../state/progress'
 import { goTo } from '../state/route'
 import type { Tuning } from '../theory/tunings'
 import { chapterOf, lessonAfter } from './course'
+import { CheckStep } from './steps/CheckStep'
 import { FindStep } from './steps/FindStep'
 import { HearStep } from './steps/HearStep'
 import { JamStep } from './steps/JamStep'
@@ -26,6 +27,8 @@ export function LessonPlayer({ lesson, step: index, tuning, facts, preferences, 
   const crossing = useMemo(() => lessonCrossing(lesson, view), [lesson, view])
   const heading = useRef<HTMLHeadingElement>(null)
   const [isFinished, setIsFinished] = useState(false)
+  /** The check that has been answered to the end, by step. */
+  const [answered, setAnswered] = useState<number | null>(null)
   const [before] = useState(() => totalExp(facts))
   const chapter = chapterOf(lesson)
   const step = lesson.steps[index]!
@@ -67,6 +70,7 @@ export function LessonPlayer({ lesson, step: index, tuning, facts, preferences, 
   }
 
   const shared = { lesson, view, crossing, tuning, preferences, prefer }
+  const isAsking = step.kind === 'check' && answered !== index
   const isLast = index === lesson.steps.length - 1
 
   return (
@@ -93,6 +97,7 @@ export function LessonPlayer({ lesson, step: index, tuning, facts, preferences, 
       {step.kind === 'why' && <WhyStep key={index} step={step} {...shared} />}
       {step.kind === 'find' && <FindStep key={index} step={step} {...shared} />}
       {step.kind === 'play' && <PlayStep key={index} step={step} {...shared} />}
+      {step.kind === 'check' && <CheckStep key={index} step={step} onAnswered={(all) => setAnswered(all ? index : null)} />}
       {step.kind === 'jam' && (
         <JamStep
           key={index}
@@ -112,8 +117,8 @@ export function LessonPlayer({ lesson, step: index, tuning, facts, preferences, 
           </button>
         )}
         {!isLast && (
-          <button type="button" className="play" onClick={() => show(index + 1)}>
-            Continue
+          <button type="button" className={isAsking ? 'quiet' : 'play'} onClick={() => show(index + 1)}>
+            {isAsking ? 'Skip the questions' : 'Continue'}
           </button>
         )}
       </div>

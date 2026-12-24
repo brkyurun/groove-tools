@@ -100,7 +100,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 12px;
   margin: 0 0 20px -12px;
 }
 .lesson-top .quiet {
@@ -211,6 +211,42 @@
 .find-done {
   font-weight: 600;
 }
+.check h2 {
+  max-width: 64ch;
+  margin: 4px 0 14px;
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1.3;
+}
+.check h2:focus {
+  outline: none;
+}
+/* One under the other, so marking an answer never pushes another onto a new line. */
+.check .answers {
+  flex-direction: column;
+  align-items: flex-start;
+}
+.check .option {
+  text-align: left;
+}
+.option[aria-disabled='true'] {
+  cursor: default;
+}
+.option-right {
+  background: var(--shape);
+  font-weight: 600;
+}
+.option-wrong {
+  text-decoration: line-through;
+}
+.check .play {
+  margin: 0;
+}
+/* Room for the explanation from the start, so answering doesn't move the page. A narrow phone needs more lines. */
+.check-because {
+  min-height: 3em;
+  margin-top: 14px;
+}
 .rate {
   margin-top: 28px;
 }
@@ -273,6 +309,9 @@
 @media (max-width: 720px) {
   .learn {
     margin-top: 16px;
+  }
+  .check-because {
+    min-height: 6em;
   }
 }
 @media (max-height: 500px) {

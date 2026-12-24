@@ -6,6 +6,8 @@ import type { Shape } from '../theory/shapes'
 import type { Tuning } from '../theory/tunings'
 import type { Lesson, Step } from './types'
 
+type FindStep = Extract<Step, { kind: 'find' }>
+
 /** Lessons use the four lowest, because they are the same distance apart on every evenly tuned guitar. */
 export const LESSON_STRINGS = [0, 3] as const
 
@@ -18,9 +20,6 @@ export function lessonView({ scale, where = 1 }: Pick<Lesson, 'scale' | 'where'>
   return { ...view, shapes: [], current: null, previous: null, next: null, notes, pitches: notes.map((n) => n.midi) }
 }
 
-/** Lessons that cross do it on the string where home sits at fret 2, so both shapes meet at home. */
-const CROSSING = 2
-
 export interface Crossing {
   to: Shape
   /** What to play, lowest first. */
@@ -29,8 +28,8 @@ export interface Crossing {
 
 /** How a lesson gets from its shape into the next one. */
 export function lessonCrossing(lesson: Pick<Lesson, 'crosses'>, view: Explorer): Crossing | null {
-  if (!lesson.crosses) return null
-  const route = routeBetween(view.notes, view.current!, view.next!, CROSSING)
+  if (lesson.crosses === undefined) return null
+  const route = routeBetween(view.notes, view.current!, view.next!, lesson.crosses)
   if (!route) throw new Error('These shapes cannot be joined')
   return { to: view.next!, route }
 }
@@ -48,9 +47,16 @@ export function fillNames(text: string, view: Explorer): string {
   })
 }
 
-export function findTargets(step: Extract<Step, { kind: 'find' }>, view: Explorer): NeckNote[] {
+/** The strings a finding step uses, counted from the lowest. */
+export function findStrings({ strings }: FindStep, view: Explorer): readonly [number, number] {
+  const count = Math.max(...view.notes.map((n) => n.string)) + 1
+  const [first, last] = (strings ?? LESSON_STRINGS).map((s) => (s < 0 ? s + count : s))
+  return [first!, last!]
+}
+
+export function findTargets(step: FindStep, view: Explorer): NeckNote[] {
   const wanted = step.degrees.map(showDegree)
-  const [first, last] = step.strings ?? LESSON_STRINGS
+  const [first, last] = findStrings(step, view)
   const { from = 0, upTo } = step
   return view.notes.filter(
     (n) => n.string >= first && n.string <= last && n.fret >= from && n.fret <= upTo && wanted.includes(n.degree),
