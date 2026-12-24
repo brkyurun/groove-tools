@@ -68,6 +68,7 @@ export function Settings({ preferences, onChange }: Props) {
       <a href="https://github.com/brkyurun/groove-tools" target="_blank" rel="noreferrer">
         Source code
       </a>
+      <a href="/about.html">About</a>
       <a href="/privacy.html">Privacy</a>
     </Popover>
   )

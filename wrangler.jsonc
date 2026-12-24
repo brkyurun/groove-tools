@@ -34,10 +34,8 @@
     // The test copy, with its own database, secrets and counts. Bindings aren't inherited, so they're repeated here.
     "staging": {
       "name": "groove-tools-staging",
-      // Without this it would take over the live address.
-      "routes": [],
-      "workers_dev": true,
-      "vars": { "BETTER_AUTH_URL": "https://groove-tools-staging.berkayurun.workers.dev" },
+      "routes": [{ "pattern": "groove-tools-staging.berkayurun.dev", "custom_domain": true }],
+      "vars": { "BETTER_AUTH_URL": "https://groove-tools-staging.berkayurun.dev" },
       "d1_databases": [{ "binding": "DB", "database_name": "groove-tools-staging", "database_id": "0366e684-0dc6-4bd9-828a-23f3d26d46ad", "migrations_dir": "migrations" }],
       "ratelimits": [
         { "name": "LIMIT_SYNC", "namespace_id": "2001", "simple": { "limit": 60, "period": 60 } },

@@ -7,7 +7,7 @@ Web app for guitar players. Free mode shows scale shapes for any 6 or 7-string t
 - `pnpm dev` starts the app
 - `pnpm test` runs all tests. `pnpm test:logic` (rules and sound, no page), `pnpm test:screens` and `pnpm test:server` (the Worker, on a real local database) are its parts and can run side by side
 - `pnpm typecheck` checks types, `pnpm build` does types and bundle
-- A push to `main` that passes the tests goes live by itself (`.github/workflows/release.yml`). `pnpm deploy:staging` updates the test copy (groove-tools-staging.berkayurun.workers.dev), database first. The environment is picked while building, through `CLOUDFLARE_ENV`, never with `--env` on `wrangler deploy`
+- A push to `main` that passes the tests goes live by itself (`.github/workflows/release.yml`). `pnpm deploy:staging` updates the test copy (groove-tools-staging.berkayurun.dev), database first. The environment is picked while building, through `CLOUDFLARE_ENV`, never with `--env` on `wrangler deploy`
 
 ## Layout
 
@@ -43,7 +43,7 @@ Web app for guitar players. Free mode shows scale shapes for any 6 or 7-string t
 - A player's own rating may change what comes back and how fast, never how much EXP it earns. Recall is graded by the app.
 - Accounts stay optional. A guest's browser never contacts the server, and everything must keep working without one.
 - What a browser holds belongs to one player. When somebody else signs in, ask first and never mix the two.
-- `public/_headers` blocks scripts and connections from elsewhere. Changing the script in `index.html` needs its new code there, which a test gives. `public/privacy.html` must stay true: change it together with what's stored.
+- `public/_headers` blocks scripts and connections from elsewhere. Changing the script in `index.html` needs its new code there, which a test gives. `public/privacy.html` must stay true: change it together with what's stored. Google shows the app's name because `public/about.html` explains the app and links to the privacy page, so keep both at these addresses. Every address given to Google must be under berkayurun.dev.
 - `pnpm build` copies `.dev.vars` into `dist`. Never share that folder.
 - The user in a request always comes from the session, never from what was sent. Migrations only add things, so an older version keeps working after going back.
 - Facts may arrive from another device at any moment. Use `earnedSince`, not a difference between totals.
