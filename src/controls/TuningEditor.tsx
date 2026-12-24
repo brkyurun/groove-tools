@@ -1,5 +1,5 @@
 import { type FormEvent, useEffect, useRef, useState } from 'react'
-import { TUNING_NAME_LENGTH } from '../state/storage'
+import { TUNING_NAME_LENGTH } from '../state/synced'
 import { openStringNames, stringNumber, stringRange, type Tuning } from '../theory/tunings'
 import './tuning-editor.css'
 

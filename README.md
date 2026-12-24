@@ -2,6 +2,8 @@
 
 Scale shapes across the guitar neck, worked out for your tuning, and practice that makes them stick and lessons in using them to improvise.
 
+**[groove-tools.berkayurun.dev](https://groove-tools.berkayurun.dev)**
+
 ## Free mode
 
 Pick a key, a scale and a tuning, and see each shape with its notes. The shapes on either side stay faintly visible, so you learn how they connect and not only what each one looks like.
@@ -27,7 +29,9 @@ A session of about ten minutes: three things to find from memory, one route betw
 
 A ten-chapter setlist, of which the first five are written. Each lesson joins a scale, why it sounds the way it does, and a strategy for coming up with ideas. You hear the shape played up and down, find its notes on the neck, play it along with the app, then improvise over a metronome with one idea to try. Every chapter ends with a short check, which points back to anything worth another look. "Dig deeper" has more theory for the curious, and [every fact has its source](docs/lesson-facts.md). Everything matches your guitar, 6 or 7 strings, in any standard-type tuning.
 
-There are no accounts. Settings, custom tunings and progress stay in your browser.
+## Accounts
+
+Optional. Without one, settings, custom tunings and progress stay in your browser. Signing in with Google, from Settings, keeps your progress, your guitar, your own tunings and your weekly goal the same on all your devices. It works offline and catches up later. The account can be deleted from the same place, and the [privacy page](public/privacy.html) says what is stored.
 
 ## Keyboard
 
@@ -54,11 +58,23 @@ pnpm dev
 | Command | Does |
 |---|---|
 | `pnpm test` | Runs all the tests |
-| `pnpm test:logic`, `pnpm test:screens` | Run half of them each |
-| `pnpm build` | Checks types and builds the site into `dist` |
+| `pnpm test:logic`, `pnpm test:screens`, `pnpm test:server` | Run a part of them each |
+| `pnpm build` | Checks types and builds the site and the Worker into `dist` |
+| `pnpm db:local` | Prepares the local database, needed once for working on accounts |
 | `pnpm preview` | Serves the built site, including offline support |
 
-`dist` is a plain static site and can be hosted anywhere that serves it from the root of a domain.
+`dist/client` is a plain static site and can be hosted anywhere that serves it from the root of a domain. Only accounts need the Worker in `worker/`, which runs on Cloudflare.
+
+To work on accounts, copy `.dev.vars.example` to `.dev.vars` and fill it in, then run `pnpm db:local` once. `pnpm dev` runs the Worker and its database next to the app.
+
+### Releases
+
+Every pull request is tested. What reaches `main` and passes goes live by itself, see `.github/workflows/release.yml`.
+
+- `pnpm deploy:staging` updates the test copy, which has its own database
+- `pnpm exec wrangler rollback --name groove-tools` brings back the previous version
+
+To host it yourself, change the name, address and database ids in `wrangler.jsonc`, and the account id in the workflow. The three secrets in `.dev.vars.example` go in with `pnpm exec wrangler secret put`.
 
 `CLAUDE.md` describes how the code is organised and the rules it follows.
 

@@ -28,7 +28,8 @@ button {
 .app {
   --gutter: clamp(16px, 3vw, 48px);
   display: grid;
-  grid-template-rows: auto 1fr;
+  /* The account notice (empty most of the time), the header, and the page. */
+  grid-template-rows: auto auto 1fr;
   min-height: 100dvh;
   max-width: 1480px;
   margin: 0 auto;

@@ -7,7 +7,7 @@ import { findScale, rootNames, SCALES, scaleTitle } from '../theory/scales'
 import { type Shape, systemsFor } from '../theory/shapes'
 import { Jam } from './Jam'
 import type { Prompt } from './prompts'
-import { totalExp } from './rewards'
+import { earnedSince, totalExp } from './rewards'
 import { type PracticeProps, Summary } from './Session'
 import { choosePrompt } from './tasks'
 
@@ -18,7 +18,7 @@ const START_BPM = 80
 export function JamRoom({ facts, record, tuning, preferences, prefer, onLeave }: PracticeProps) {
   const [place, setPlace] = useState({ root: mod(tuning[0]!, 12), scale: 'minor-pentatonic', shape: 1, octave: 0 })
   const [prompt, setPrompt] = useState<Prompt | null>(null)
-  const [before, setBefore] = useState(() => totalExp(facts))
+  const [started, setStarted] = useState(() => new Date().toISOString())
   const [round, setRound] = useState(0)
   const [isDone, setIsDone] = useState(false)
 
@@ -31,15 +31,14 @@ export function JamRoom({ facts, record, tuning, preferences, prefer, onLeave }:
   const keys = Array.from({ length: 12 }, (_, pitch) => ({ value: pitch, name: formatNote(rootNames(pitch, scale)[0]!) }))
 
   if (isDone) {
-    const total = totalExp(facts)
     return (
       <Summary
         name="Jam room"
-        earned={total - before}
-        total={total}
+        earned={earnedSince(facts, started)}
+        total={totalExp(facts)}
         onLeave={onLeave}
         onAgain={() => {
-          setBefore(total)
+          setStarted(new Date().toISOString())
           setRound((r) => r + 1)
           setIsDone(false)
         }}

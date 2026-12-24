@@ -15,6 +15,7 @@ describe('storage', () => {
         timing: { bpm: 132, notesPerBeat: 3, loop: true, click: true },
         volume: { notes: 40, click: 0 },
         shortcuts: false,
+        hideAccountHint: true,
         lessonTuning: [35, 40, 45, 50, 55, 59, 64],
         weeklyGoal: 5,
       },

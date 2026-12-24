@@ -1,3 +1,4 @@
+import { AccountNotice } from './account/AccountNotice'
 import { FreeMode } from './free/FreeMode'
 import { LearnMode } from './learn/LearnMode'
 import { PracticeMode } from './practice/PracticeMode'
@@ -16,6 +17,7 @@ export function App() {
 
   return (
     <div className="app">
+      <AccountNotice />
       {route.mode === 'learn' ? (
         <LearnMode {...settings} lesson={route.lesson} step={route.step} />
       ) : route.mode === 'practice' ? (

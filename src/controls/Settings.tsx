@@ -1,3 +1,4 @@
+import { AccountSettings } from '../account/AccountSettings'
 import type { Preferences, Theme } from '../state/storage'
 import { Popover } from './Popover'
 import { SHORTCUTS } from './useShortcuts'
@@ -17,6 +18,7 @@ interface Props {
 export function Settings({ preferences, onChange }: Props) {
   return (
     <Popover label="Settings">
+      <AccountSettings />
       <fieldset>
         <legend>Theme</legend>
         <div className="settings-choices">
@@ -66,6 +68,7 @@ export function Settings({ preferences, onChange }: Props) {
       <a href="https://github.com/brkyurun/groove-tools" target="_blank" rel="noreferrer">
         Source code
       </a>
+      <a href="/privacy.html">Privacy</a>
     </Popover>
   )
 }

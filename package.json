@@ -6,20 +6,29 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit && vite build",
+    "build": "pnpm typecheck && vite build",
     "preview": "vite preview",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p worker",
+    "db:local": "wrangler d1 migrations apply DB --local",
+    "db:staging": "wrangler d1 migrations apply DB --remote --config wrangler.jsonc --env staging",
+    "db:live": "wrangler d1 migrations apply DB --remote --config wrangler.jsonc",
+    "deploy:live": "pnpm build && pnpm db:live && wrangler deploy",
+    "deploy:staging": "pnpm typecheck && CLOUDFLARE_ENV=staging vite build && pnpm db:staging && wrangler deploy",
     "test": "vitest run",
     "test:logic": "vitest run --project logic",
     "test:screens": "vitest run --project screens",
+    "test:server": "vitest run --project server",
     "test:watch": "vitest"
   },
   "dependencies": {
     "@fontsource-variable/gabarito": "^5.3.1",
+    "better-auth": "^1.7.31",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
+    "@cloudflare/vite-plugin": "^1.72.4",
+    "@cloudflare/workers-types": "^5.20261217.1",
     "@testing-library/react": "^16.3.3",
     "@testing-library/user-event": "^14.6.15",
     "@types/react": "^19.3.4",
@@ -29,6 +38,7 @@
     "typescript": "^7.1.2",
     "vite": "^8.4.5",
     "vite-plugin-pwa": "^2.0.0",
-    "vitest": "^5.1.2"
+    "vitest": "^5.1.2",
+    "wrangler": "^4.177.0"
   }
 }

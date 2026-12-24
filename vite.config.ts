@@ -1,3 +1,4 @@
+import { cloudflare } from '@cloudflare/vite-plugin'
 import react from '@vitejs/plugin-react'
 import { VitePWA } from 'vite-plugin-pwa'
 import { defineConfig } from 'vitest/config'
@@ -17,7 +18,11 @@ export default defineConfig({
     VitePWA({
       // A new version is fetched in the background and used from the next visit, never mid-practice.
       registerType: 'autoUpdate',
-      workbox: { globPatterns: ['**/*.{js,css,html,svg,png,woff2}'] },
+      workbox: {
+        globPatterns: ['**/*.{js,css,html,svg,png,woff2}'],
+        // Signing in passes through here, and must reach the server instead of getting the app's page.
+        navigateFallbackDenylist: [/^\/api\//],
+      },
       manifest: {
         name: 'Groove Tools',
         short_name: 'Groove Tools',
@@ -32,6 +37,8 @@ export default defineConfig({
         ],
       },
     }),
+    // Runs the Worker and a local database next to the app. Tests bring their own.
+    ...(process.env.VITEST ? [] : [cloudflare()]),
   ],
   test: {
     // Image export reads stylesheets as text, which are otherwise blank in tests.
@@ -39,6 +46,7 @@ export default defineConfig({
     projects: [
       { extends: true, test: { name: 'logic', environment: 'node', include: LOGIC } },
       { extends: true, test: { name: 'screens', environment: 'jsdom', include: ['src/**/*.test.{ts,tsx}'], exclude: LOGIC } },
+      { extends: true, test: { name: 'server', environment: 'node', include: ['worker/**/*.test.ts'] } },
     ],
   },
 })

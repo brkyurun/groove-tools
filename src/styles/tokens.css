@@ -25,6 +25,11 @@
   --string: light-dark(#c9c8d5, #3a4a45);
   --nut: light-dark(#a3a2b3, #5b6d67);
 
+  /* Set by Google for its button, see developers.google.com/identity/branding-guidelines. */
+  --google: light-dark(#ffffff, #131314);
+  --google-edge: light-dark(#747775, #8e918f);
+  --on-google: light-dark(#1f1f1f, #e3e3e3);
+
   --font: 'Gabarito Variable', system-ui, sans-serif;
 }
 :root[data-theme='light'] {

@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { AccountHint } from '../account/AccountHint'
 import type { ModeProps } from '../App'
-import { totalExp } from '../practice/rewards'
+import { earnedSince } from '../practice/rewards'
 import type { Fact, Rating } from '../state/progress'
 import { goTo } from '../state/route'
 import type { Tuning } from '../theory/tunings'
@@ -29,7 +30,7 @@ export function LessonPlayer({ lesson, step: index, tuning, facts, preferences, 
   const [isFinished, setIsFinished] = useState(false)
   /** The check that has been answered to the end, by step. */
   const [answered, setAnswered] = useState<number | null>(null)
-  const [before] = useState(() => totalExp(facts))
+  const [started] = useState(() => new Date().toISOString())
   const chapter = chapterOf(lesson)
   const step = lesson.steps[index]!
 
@@ -45,7 +46,7 @@ export function LessonPlayer({ lesson, step: index, tuning, facts, preferences, 
 
   if (isFinished) {
     const next = lessonAfter(lesson)
-    const earned = totalExp(facts) - before
+    const earned = earnedSince(facts, started)
     return (
       <section className="lesson-finished">
         <h1 className="lesson-title" ref={heading} tabIndex={-1}>
@@ -65,6 +66,7 @@ export function LessonPlayer({ lesson, step: index, tuning, facts, preferences, 
             Back to the setlist
           </button>
         </div>
+        <AccountHint preferences={preferences} prefer={prefer} />
       </section>
     )
   }

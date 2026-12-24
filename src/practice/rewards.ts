@@ -42,6 +42,13 @@ function worth(fact: Exclude<Fact, { type: 'lesson' }>, before: Fact[]): number 
 
 export const totalExp = (facts: readonly Fact[]): number => earnings(facts).reduce((a, b) => a + b, 0)
 
+/** What was earned from this moment on. Comparing totals won't do: older facts can arrive from another device at any time. */
+export function earnedSince(facts: readonly Fact[], start: string): number {
+  const ordered = [...facts].sort((a, b) => a.at.localeCompare(b.at))
+  const first = ordered.findIndex((f) => f.at >= start)
+  return first < 0 ? 0 : earnings(ordered).slice(first).reduce((a, b) => a + b, 0)
+}
+
 export interface Level {
   level: number
   /** EXP into this level, and what the whole level takes. */

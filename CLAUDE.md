@@ -1,24 +1,28 @@
 # Groove Tools
 
-Web app for guitar players. Free mode shows scale shapes for any 6 or 7-string tuning. Practice mode brings shapes back until they stick. Learn mode teaches scales, theory and strategies for improvising. The app is style-neutral on purpose: riffing styles and example riffs were tried and taken out, so don't add them without asking. Static site, no accounts.
+Web app for guitar players. Free mode shows scale shapes for any 6 or 7-string tuning. Practice mode brings shapes back until they stick. Learn mode teaches scales, theory and strategies for improvising. The app is style-neutral on purpose: riffing styles and example riffs were tried and taken out, so don't add them without asking. Accounts are optional: a Cloudflare Worker keeps progress in step between devices. It's live at groove-tools.berkayurun.dev. Without an account, everything stays in the browser.
 
 ## Commands
 
 - `pnpm dev` starts the app
-- `pnpm test` runs all tests. `pnpm test:logic` (rules and sound, no page) and `pnpm test:screens` are its two halves and can run side by side
+- `pnpm test` runs all tests. `pnpm test:logic` (rules and sound, no page), `pnpm test:screens` and `pnpm test:server` (the Worker, on a real local database) are its parts and can run side by side
 - `pnpm typecheck` checks types, `pnpm build` does types and bundle
+- A push to `main` that passes the tests goes live by itself (`.github/workflows/release.yml`). `pnpm deploy:staging` updates the test copy (groove-tools-staging.berkayurun.workers.dev), database first. The environment is picked while building, through `CLOUDFLARE_ENV`, never with `--env` on `wrangler deploy`
 
 ## Layout
 
 - `src/theory/` music rules in plain TypeScript, no React. Shapes are always calculated from the tuning, never stored.
 - `src/state/route.ts` decides which mode is open. Free mode has no `mode` in its address, so old links keep working.
-- `src/state/progress.ts` saves facts about what was finished and when. Totals are worked out from facts and never stored.
+- `src/state/facts.ts` (what a fact is), `synced.ts` (settings that follow an account) and `sync-messages.ts` are shared by the app and the Worker, so they use no React and no browser.
+- `src/state/progress.ts` saves facts about what was finished and when, as one store for all screens. Totals are worked out from facts and never stored.
 - `src/learn/` the course. Lessons are data in `chapters/`, made of `hear` (the shape played up and down), `why` (with optional `deeper` theory), `find`, `play` (looped over the metronome, to play along with), `check` (questions, at the end of a chapter) and `jam` (improvising over a metronome) steps; a new chapter should need no new code.
 - `src/free/` Free mode.
 - `src/practice/` Practice mode. `tasks.ts` picks what to do, `schedule.ts` decides when it comes back, `rewards.ts` works out EXP, levels and the week. All three are plain functions of saved facts and take the time and randomness as arguments. `Session.tsx` runs any list of tasks.
 - `src/state/explorer.ts` turns a player's selection into everything the screen shows, and replaces choices that no longer exist.
 - `src/state/url.ts` reads and writes links. People keep them, so existing parameter names and values must keep working.
 - `src/state/storage.ts` saves personal settings and the last view in the browser. Everything read back is validated.
+- `src/account/` keeps this browser in step with an account. `record.ts` remembers whose browser it is and what still has to be sent, `sync.ts` does the exchange, `account.ts` signs in, out and deletes, and holds the notices shown above the page.
+- `worker/` the server: `start.ts` (what runs while starting), `index.ts` (what's open to requests), `auth.ts` (Better Auth, Google only), `sync.ts`. `migrations/` holds the database tables.
 - `src/audio/` `guitar.ts` and `click.ts` make the sounds. `scheduler.ts`, `metronome.ts` and `groups.ts` decide when things fall (pure arithmetic, no sound), `player.ts` joins them to Web Audio.
 - `src/export/` image saving and the print layout. Saved images embed `tokens.css` and `neck.css` as text, so the neck must stay styled by those two files alone.
 - `src/controls/` pickers, tuning editor, settings, playback controls and shape stepper.
@@ -37,6 +41,16 @@ Web app for guitar players. Free mode shows scale shapes for any 6 or 7-string t
 - Improvising is over a metronome only. A backing with drums and a repeating root got in the player's way and was taken out.
 - Single-key shortcuts live in `useShortcuts.ts` and are listed in Settings from the same table. They must never take a key from a focused control.
 - A player's own rating may change what comes back and how fast, never how much EXP it earns. Recall is graded by the app.
+- Accounts stay optional. A guest's browser never contacts the server, and everything must keep working without one.
+- What a browser holds belongs to one player. When somebody else signs in, ask first and never mix the two.
+- `public/_headers` blocks scripts and connections from elsewhere. Changing the script in `index.html` needs its new code there, which a test gives. `public/privacy.html` must stay true: change it together with what's stored.
+- `pnpm build` copies `.dev.vars` into `dist`. Never share that folder.
+- The user in a request always comes from the session, never from what was sent. Migrations only add things, so an older version keeps working after going back.
+- Facts may arrive from another device at any moment. Use `earnedSince`, not a difference between totals.
+- A new kind of fact needs `FACT_KINDS` raised. Secrets go in `.dev.vars`, never in `wrangler.jsonc`: the repository is public.
+- The free plan allows 10 ms of processing a request. Setting up Better Auth takes more, so it happens in `start.ts`. Measure with `wrangler tail` after changing sign-in or syncing.
+- Request logs stay off in `wrangler.jsonc`: they'd keep visitors' internet addresses, which the privacy page rules out. Use `wrangler tail` to look live.
+- `@cloudflare/vite-plugin` stays on version 1 while version 2's settings file is in beta.
 - Save settings through `prefer`, which writes only what changed, so open tabs don't undo each other.
 - Every factual statement in a lesson has a line in `docs/lesson-facts.md`, copied word for word, with a source somebody has read, or "Calculated". Word anything else as an opinion ("many people", "often"). A test compares the two.
 - A lesson teaches one new idea in five steps or fewer, with about 160 words outside `deeper`. Lessons may never rely on something said only in `deeper`, and checks never ask about it.

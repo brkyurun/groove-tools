@@ -1,0 +1,48 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "groove-tools",
+  "main": "worker/start.ts",
+  "compatibility_date": "2026-12-17",
+  "compatibility_flags": ["nodejs_compat"],
+  "routes": [{ "pattern": "groove-tools.berkayurun.dev", "custom_domain": true }],
+  "workers_dev": false,
+  "preview_urls": false,
+  // Cloudflare would otherwise keep a log of every request, with the visitor's internet address. The privacy page says we don't.
+  "observability": { "enabled": false },
+  // Secrets are never written here. On your own computer they go in .dev.vars, see .dev.vars.example.
+  "vars": { "BETTER_AUTH_URL": "https://groove-tools.berkayurun.dev" },
+  "assets": {
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "groove-tools",
+      "database_id": "aae383c2-962e-4bae-a6cc-f3185fd9bedd",
+      // Only names the database on your own computer. Changing it starts that one afresh.
+      "preview_database_id": "local-only",
+      "migrations_dir": "migrations"
+    }
+  ],
+  // Requests a minute, from one player and from one address.
+  "ratelimits": [
+    { "name": "LIMIT_SYNC", "namespace_id": "1001", "simple": { "limit": 60, "period": 60 } },
+    { "name": "LIMIT_AUTH", "namespace_id": "1002", "simple": { "limit": 60, "period": 60 } }
+  ],
+  "env": {
+    // The test copy, with its own database, secrets and counts. Bindings aren't inherited, so they're repeated here.
+    "staging": {
+      "name": "groove-tools-staging",
+      // Without this it would take over the live address.
+      "routes": [],
+      "workers_dev": true,
+      "vars": { "BETTER_AUTH_URL": "https://groove-tools-staging.berkayurun.workers.dev" },
+      "d1_databases": [{ "binding": "DB", "database_name": "groove-tools-staging", "database_id": "0366e684-0dc6-4bd9-828a-23f3d26d46ad", "migrations_dir": "migrations" }],
+      "ratelimits": [
+        { "name": "LIMIT_SYNC", "namespace_id": "2001", "simple": { "limit": 60, "period": 60 } },
+        { "name": "LIMIT_AUTH", "namespace_id": "2002", "simple": { "limit": 60, "period": 60 } }
+      ]
+    }
+  }
+}

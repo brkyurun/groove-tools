@@ -6,7 +6,7 @@ import type { Tuning } from '../theory/tunings'
 import { dayOf } from './days'
 import { Jam } from './Jam'
 import { RecallTask } from './RecallTask'
-import { levelFor, totalExp } from './rewards'
+import { earnedSince, levelFor, totalExp } from './rewards'
 import { RouteTask } from './RouteTask'
 import { standing } from './schedule'
 import type { SessionStep } from './tasks'
@@ -35,7 +35,7 @@ const inDays = (days: number) => (days <= 1 ? 'tomorrow' : `in ${days} days`)
 export function Session({ name, build, facts, record, tuning, preferences, prefer, onAgain, onLeave }: Props) {
   const [steps] = useState(build)
   const [index, setIndex] = useState(0)
-  const [before] = useState(() => totalExp(facts))
+  const [started] = useState(() => new Date().toISOString())
   const top = useRef<HTMLDivElement>(null)
   const step = steps[index]
 
@@ -84,7 +84,7 @@ export function Session({ name, build, facts, record, tuning, preferences, prefe
         )}
       </div>
 
-      {!step && <Summary name={name} earned={totalExp(facts) - before} total={totalExp(facts)} onAgain={onAgain} onLeave={onLeave} />}
+      {!step && <Summary name={name} earned={earnedSince(facts, started)} total={totalExp(facts)} onAgain={onAgain} onLeave={onLeave} />}
       {step?.kind === 'recall' && <RecallTask key={index} {...shared} task={step.task} onResult={onResult} onNext={next} />}
       {step?.kind === 'route' && (
         <RouteTask
